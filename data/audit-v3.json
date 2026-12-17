@@ -1,28 +1,28 @@
 {
   "version": "3.2.0",
-  "generated_at": "2026-12-16T21:17:50.877Z",
-  "run_id": "run_2026-12-16T21-01-25Z",
+  "generated_at": "2026-12-17T05:53:17.690Z",
+  "run_id": "run_2026-12-17T05-47-20Z",
   "verdict": "NEEDS_ATTENTION",
   "summary": {
     "mechanisms": 26,
     "mechanism_grades": {
-      "A": 0,
-      "A-": 1,
-      "B": 17,
-      "C": 8,
+      "A": 4,
+      "A-": 2,
+      "B": 14,
+      "C": 6,
       "F": 0
     },
     "seed_rows": 201,
     "unique_seed_symbols": 139,
     "mechanisms_below_target": 0,
     "mechanisms_direct_thin": 2,
-    "mechanisms_fallback_dependent": 26,
+    "mechanisms_fallback_dependent": 15,
     "mechanisms_no_retrieval_candidates": 0,
     "severity_counts": {
       "critical": 0,
-      "high": 8,
-      "medium": 27,
-      "low": 34
+      "high": 6,
+      "medium": 20,
+      "low": 22
     }
   },
   "trading212": {
@@ -54,19 +54,19 @@
     "sgmoq_isolated": true,
     "live_execution_off": true,
     "market_entry_allowed": false,
-    "market_block_reason": "MARKET_REGIME_BLOCK",
+    "market_block_reason": "STALE_MARKET_DATA",
     "market_freshness": {
       "required": true,
       "max_age_hours": 2,
       "min_fresh_benchmarks": 3,
-      "fresh_count": 4,
+      "fresh_count": 0,
       "total": 4,
-      "fresh": true,
+      "fresh": false,
       "ages_hours": {
-        "spx": 0.3,
-        "nasdaq": 0.3,
-        "qqq": 0.26,
-        "iwm": 0.26
+        "spx": 8.89,
+        "nasdaq": 8.89,
+        "qqq": 4.89,
+        "iwm": 4.9
       }
     }
   },
@@ -91,9 +91,14 @@
       "detail": "Broker mode is CURATED_T212_UNIVERSE; curated availability is usable for shadow but not authoritative."
     },
     {
+      "code": "MARKET_TELEMETRY_STALE",
+      "severity": "LOW",
+      "detail": "Entry gate correctly closed because benchmarks are stale (weekend/closed market is expected)."
+    },
+    {
       "code": "CURRENT_RETRIEVAL_ERRORS",
       "severity": "MEDIUM",
-      "detail": "73 retrieval errors in current health."
+      "detail": "2 retrieval errors in current health."
     }
   ],
   "mechanisms": [
@@ -127,28 +132,28 @@
           "LEAD",
           "CONFIRM"
         ],
-        "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 8,
-        "timeouts": 6,
-        "retrieval_candidates": 7,
-        "fallback_candidates": 6,
+        "native_hits": 1,
+        "zero_native_queries": 5,
+        "zero_native_ratio": 0.833,
+        "engine_failures": 2,
+        "timeouts": 2,
+        "retrieval_candidates": 2,
+        "fallback_candidates": 0,
         "official_candidates": 1,
         "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 2,
+        "observed": 0,
         "total": 10,
         "valid": 10,
         "unique_domains": 10,
-        "state": "WATCH",
-        "causal_score": 28
+        "state": "DORMANT",
+        "causal_score": 21
       },
       "investment": {
-        "action": "WATCH",
-        "opportunity_score": 52,
+        "action": "RESEARCH_ONLY",
+        "opportunity_score": 48,
         "transmission_score": 77.2,
         "quality": "CLEAN",
         "broker_strict": false,
@@ -156,14 +161,19 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "8 engine failures (6 timeout/abort)."
+          "detail": "5/6 executed queries returned zero native-engine hits."
         },
         {
-          "code": "FALLBACK_DEPENDENT",
+          "code": "RETRIEVER_ERRORS",
+          "severity": "MEDIUM",
+          "detail": "2 engine failures (2 timeout/abort)."
+        },
+        {
+          "code": "NO_OBSERVED_EVIDENCE",
           "severity": "LOW",
-          "detail": "6 fallback candidates rescued native search blindness."
+          "detail": "Candidates exist but none survived extraction/clustering as new evidence this cycle."
         }
       ]
     },
@@ -197,14 +207,14 @@
           "LEAD"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 2,
-        "timeouts": 2,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
@@ -213,11 +223,11 @@
         "valid": 8,
         "unique_domains": 7,
         "state": "DORMANT",
-        "causal_score": 16
+        "causal_score": 15
       },
       "investment": {
         "action": "RESEARCH_ONLY",
-        "opportunity_score": 46,
+        "opportunity_score": 45,
         "transmission_score": 81.2,
         "quality": "CLEAN",
         "broker_strict": false,
@@ -225,9 +235,9 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "2 engine failures (2 timeout/abort)."
+          "detail": "2/2 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -245,7 +255,7 @@
       "id": "CRUDE_TANKER_DISLOCATION",
       "label": "Crude tanker dislocation",
       "tier": "A",
-      "grade": "B",
+      "grade": "A",
       "companies": {
         "seed_count": 8,
         "target": 8,
@@ -258,9 +268,9 @@
         "top5_direct": 5,
         "top5_symbols": [
           "FRO",
-          "INSW",
-          "DHT",
           "TNK",
+          "DHT",
+          "INSW",
           "ECO"
         ]
       },
@@ -271,50 +281,34 @@
           "LEAD",
           "CONFIRM"
         ],
-        "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 3,
-        "timeouts": 2,
+        "native_hits": 6,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 0.667,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
-        "fallback_candidates": 6,
+        "fallback_candidates": 0,
         "official_candidates": 0,
         "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 0,
+        "observed": 5,
         "total": 9,
         "valid": 9,
         "unique_domains": 8,
         "state": "WATCH",
-        "causal_score": 27
+        "causal_score": 32
       },
       "investment": {
         "action": "WATCH",
-        "opportunity_score": 51,
+        "opportunity_score": 53,
         "transmission_score": 79.2,
         "quality": "CLEAN",
         "broker_strict": false,
         "broker_verified_top5": 0
       },
-      "issues": [
-        {
-          "code": "RETRIEVER_ERRORS",
-          "severity": "MEDIUM",
-          "detail": "3 engine failures (2 timeout/abort)."
-        },
-        {
-          "code": "FALLBACK_DEPENDENT",
-          "severity": "LOW",
-          "detail": "6 fallback candidates rescued native search blindness."
-        },
-        {
-          "code": "NO_OBSERVED_EVIDENCE",
-          "severity": "LOW",
-          "detail": "Candidates exist but none survived extraction/clustering as new evidence this cycle."
-        }
-      ]
+      "issues": []
     },
     {
       "id": "ATLANTIC_BARREL_PREMIUM",
@@ -335,8 +329,8 @@
           "GTE",
           "VIST",
           "PBR",
-          "SU",
-          "EGY"
+          "EGY",
+          "SU"
         ]
       },
       "search": {
@@ -346,14 +340,14 @@
           "LEAD"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 2,
-        "timeouts": 2,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
@@ -374,9 +368,9 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "2 engine failures (2 timeout/abort)."
+          "detail": "2/2 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -394,7 +388,7 @@
       "id": "CEYHAN_BYPASS",
       "label": "Ceyhan / Kurdistan bypass",
       "tier": "A",
-      "grade": "C",
+      "grade": "A",
       "companies": {
         "seed_count": 3,
         "target": 3,
@@ -413,19 +407,20 @@
       },
       "search": {
         "configured_queries": 4,
-        "reported_queries": 2,
+        "reported_queries": 3,
         "reported_phases": [
-          "LEAD"
+          "LEAD",
+          "CONFIRM"
         ],
-        "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 2,
-        "timeouts": 1,
-        "retrieval_candidates": 6,
+        "native_hits": 1,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 0.667,
+        "engine_failures": 0,
+        "timeouts": 0,
+        "retrieval_candidates": 7,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
@@ -433,40 +428,24 @@
         "total": 7,
         "valid": 7,
         "unique_domains": 7,
-        "state": "WATCH",
-        "causal_score": 25
+        "state": "DORMANT",
+        "causal_score": 24
       },
       "investment": {
-        "action": "WATCH",
+        "action": "DO_NOT_CHASE",
         "opportunity_score": 50,
         "transmission_score": 86,
         "quality": "MIXED",
         "broker_strict": false,
         "broker_verified_top5": 0
       },
-      "issues": [
-        {
-          "code": "CONFIRM_NOT_RUN",
-          "severity": "HIGH",
-          "detail": "WATCH mechanism lacks a confirm-phase retrieval in the latest run."
-        },
-        {
-          "code": "RETRIEVER_ERRORS",
-          "severity": "MEDIUM",
-          "detail": "2 engine failures (1 timeout/abort)."
-        },
-        {
-          "code": "FALLBACK_DEPENDENT",
-          "severity": "LOW",
-          "detail": "6 fallback candidates rescued native search blindness."
-        }
-      ]
+      "issues": []
     },
     {
       "id": "LNG_REROUTING",
       "label": "LNG rerouting",
       "tier": "B",
-      "grade": "C",
+      "grade": "B",
       "companies": {
         "seed_count": 8,
         "target": 8,
@@ -487,32 +466,33 @@
       },
       "search": {
         "configured_queries": 5,
-        "reported_queries": 2,
+        "reported_queries": 4,
         "reported_phases": [
-          "LEAD"
+          "LEAD",
+          "CONFIRM"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 2,
+        "zero_native_queries": 4,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
         "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 3,
-        "total": 10,
-        "valid": 10,
+        "observed": 1,
+        "total": 11,
+        "valid": 11,
         "unique_domains": 10,
         "state": "WATCH",
-        "causal_score": 30
+        "causal_score": 25
       },
       "investment": {
         "action": "WATCH",
-        "opportunity_score": 52,
+        "opportunity_score": 49,
         "transmission_score": 79.8,
         "quality": "CLEAN",
         "broker_strict": false,
@@ -520,14 +500,9 @@
       },
       "issues": [
         {
-          "code": "CONFIRM_NOT_RUN",
-          "severity": "HIGH",
-          "detail": "WATCH mechanism lacks a confirm-phase retrieval in the latest run."
-        },
-        {
-          "code": "RETRIEVER_ERRORS",
-          "severity": "LOW",
-          "detail": "2 engine failures (0 timeout/abort)."
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
+          "severity": "MEDIUM",
+          "detail": "4/4 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -540,7 +515,7 @@
       "id": "ARSENAL_DEPLETION",
       "label": "Arsenal depletion / replenishment",
       "tier": "A",
-      "grade": "C",
+      "grade": "B",
       "companies": {
         "seed_count": 10,
         "target": 10,
@@ -561,32 +536,33 @@
       },
       "search": {
         "configured_queries": 4,
-        "reported_queries": 2,
+        "reported_queries": 3,
         "reported_phases": [
-          "LEAD"
+          "LEAD",
+          "CONFIRM"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 2,
-        "timeouts": 2,
+        "zero_native_queries": 3,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 1,
-        "total": 5,
-        "valid": 5,
-        "unique_domains": 4,
+        "observed": 2,
+        "total": 6,
+        "valid": 6,
+        "unique_domains": 5,
         "state": "WATCH",
-        "causal_score": 27
+        "causal_score": 32
       },
       "investment": {
         "action": "WATCH",
-        "opportunity_score": 50,
+        "opportunity_score": 52,
         "transmission_score": 73.8,
         "quality": "CLEAN",
         "broker_strict": false,
@@ -594,14 +570,9 @@
       },
       "issues": [
         {
-          "code": "CONFIRM_NOT_RUN",
-          "severity": "HIGH",
-          "detail": "WATCH mechanism lacks a confirm-phase retrieval in the latest run."
-        },
-        {
-          "code": "RETRIEVER_ERRORS",
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "2 engine failures (2 timeout/abort)."
+          "detail": "3/3 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -614,7 +585,7 @@
       "id": "ROCKET_MOTOR_SHORTAGE",
       "label": "Rocket motor bottleneck",
       "tier": "A",
-      "grade": "B",
+      "grade": "C",
       "companies": {
         "seed_count": 6,
         "target": 6,
@@ -640,27 +611,27 @@
           "LEAD"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 2,
-        "timeouts": 2,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 1,
-        "total": 11,
-        "valid": 11,
-        "unique_domains": 11,
-        "state": "DORMANT",
-        "causal_score": 22
+        "observed": 4,
+        "total": 14,
+        "valid": 14,
+        "unique_domains": 14,
+        "state": "WATCH",
+        "causal_score": 30
       },
       "investment": {
-        "action": "RESEARCH_ONLY",
-        "opportunity_score": 46,
+        "action": "WATCH",
+        "opportunity_score": 50,
         "transmission_score": 71,
         "quality": "MIXED",
         "broker_strict": false,
@@ -668,9 +639,14 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "CONFIRM_NOT_RUN",
+          "severity": "HIGH",
+          "detail": "WATCH mechanism lacks a confirm-phase retrieval in the latest run."
+        },
+        {
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "2 engine failures (2 timeout/abort)."
+          "detail": "2/2 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -683,7 +659,7 @@
       "id": "ENERGETICS_SHORTAGE",
       "label": "Energetics / explosives shortage",
       "tier": "A",
-      "grade": "B",
+      "grade": "C",
       "companies": {
         "seed_count": 8,
         "target": 8,
@@ -695,8 +671,8 @@
         "top5_count": 5,
         "top5_direct": 4,
         "top5_symbols": [
-          "CHG.L",
           "RHM.DE",
+          "CHG.L",
           "BA.L",
           "GD",
           "RTX"
@@ -704,33 +680,32 @@
       },
       "search": {
         "configured_queries": 4,
-        "reported_queries": 3,
+        "reported_queries": 2,
         "reported_phases": [
-          "LEAD",
-          "CONFIRM"
+          "LEAD"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 3,
-        "timeouts": 2,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 1,
-        "total": 16,
-        "valid": 16,
-        "unique_domains": 12,
-        "state": "DORMANT",
-        "causal_score": 23
+        "observed": 6,
+        "total": 14,
+        "valid": 14,
+        "unique_domains": 11,
+        "state": "WATCH",
+        "causal_score": 31
       },
       "investment": {
-        "action": "RESEARCH_ONLY",
-        "opportunity_score": 49,
+        "action": "WATCH",
+        "opportunity_score": 51,
         "transmission_score": 76.8,
         "quality": "CLEAN",
         "broker_strict": false,
@@ -738,9 +713,14 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "CONFIRM_NOT_RUN",
+          "severity": "HIGH",
+          "detail": "WATCH mechanism lacks a confirm-phase retrieval in the latest run."
+        },
+        {
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "3 engine failures (2 timeout/abort)."
+          "detail": "2/2 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -779,14 +759,14 @@
           "LEAD"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 2,
-        "timeouts": 2,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
@@ -795,7 +775,7 @@
         "valid": 3,
         "unique_domains": 3,
         "state": "DORMANT",
-        "causal_score": 20
+        "causal_score": 19
       },
       "investment": {
         "action": "RESEARCH_ONLY",
@@ -807,9 +787,9 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "2 engine failures (2 timeout/abort)."
+          "detail": "2/2 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -822,7 +802,7 @@
       "id": "RARE_EARTH_MAGNET_SHORTAGE",
       "label": "Rare-earth magnets",
       "tier": "B",
-      "grade": "B",
+      "grade": "C",
       "companies": {
         "seed_count": 6,
         "target": 6,
@@ -836,8 +816,8 @@
         "top5_symbols": [
           "LYC.AX",
           "MP",
-          "NB",
           "UUUU",
+          "NB",
           "CRML"
         ]
       },
@@ -847,28 +827,28 @@
         "reported_phases": [
           "LEAD"
         ],
-        "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 3,
-        "timeouts": 1,
-        "retrieval_candidates": 6,
-        "fallback_candidates": 6,
+        "native_hits": 3,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 0.667,
+        "engine_failures": 0,
+        "timeouts": 0,
+        "retrieval_candidates": 3,
+        "fallback_candidates": 0,
         "official_candidates": 0,
         "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 0,
-        "total": 6,
-        "valid": 6,
-        "unique_domains": 6,
-        "state": "DORMANT",
-        "causal_score": 16
+        "observed": 3,
+        "total": 8,
+        "valid": 8,
+        "unique_domains": 8,
+        "state": "WATCH",
+        "causal_score": 31
       },
       "investment": {
-        "action": "RESEARCH_ONLY",
-        "opportunity_score": 45,
+        "action": "WATCH",
+        "opportunity_score": 53,
         "transmission_score": 78,
         "quality": "MIXED",
         "broker_strict": false,
@@ -876,19 +856,9 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
-          "severity": "MEDIUM",
-          "detail": "3 engine failures (1 timeout/abort)."
-        },
-        {
-          "code": "FALLBACK_DEPENDENT",
-          "severity": "LOW",
-          "detail": "6 fallback candidates rescued native search blindness."
-        },
-        {
-          "code": "NO_OBSERVED_EVIDENCE",
-          "severity": "LOW",
-          "detail": "Candidates exist but none survived extraction/clustering as new evidence this cycle."
+          "code": "CONFIRM_NOT_RUN",
+          "severity": "HIGH",
+          "detail": "WATCH mechanism lacks a confirm-phase retrieval in the latest run."
         }
       ]
     },
@@ -922,44 +892,34 @@
           "LEAD",
           "CONFIRM"
         ],
-        "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 3,
-        "timeouts": 2,
-        "retrieval_candidates": 6,
+        "native_hits": 1,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 0.667,
+        "engine_failures": 0,
+        "timeouts": 0,
+        "retrieval_candidates": 7,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 6,
+        "observed": 1,
         "total": 13,
         "valid": 13,
         "unique_domains": 11,
         "state": "WATCH",
-        "causal_score": 32
+        "causal_score": 35
       },
       "investment": {
         "action": "WATCH",
-        "opportunity_score": 48,
+        "opportunity_score": 49,
         "transmission_score": 60.4,
         "quality": "MIXED",
         "broker_strict": false,
         "broker_verified_top5": 0
       },
       "issues": [
-        {
-          "code": "RETRIEVER_ERRORS",
-          "severity": "MEDIUM",
-          "detail": "3 engine failures (2 timeout/abort)."
-        },
-        {
-          "code": "FALLBACK_DEPENDENT",
-          "severity": "LOW",
-          "detail": "6 fallback candidates rescued native search blindness."
-        },
         {
           "code": "TOP5_DIRECT_THIN",
           "severity": "MEDIUM",
@@ -984,9 +944,9 @@
         "top5_direct": 5,
         "top5_symbols": [
           "KOG.OL",
+          "RHM.DE",
           "SAAB-B.ST",
           "LDO.MI",
-          "RHM.DE",
           "RTX"
         ]
       },
@@ -998,27 +958,27 @@
           "CONFIRM"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 3,
-        "timeouts": 1,
+        "zero_native_queries": 3,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 2,
-        "total": 12,
-        "valid": 12,
-        "unique_domains": 11,
+        "observed": 4,
+        "total": 13,
+        "valid": 13,
+        "unique_domains": 12,
         "state": "WATCH",
-        "causal_score": 28
+        "causal_score": 30
       },
       "investment": {
-        "action": "WATCH",
-        "opportunity_score": 50,
+        "action": "DO_NOT_CHASE",
+        "opportunity_score": 51,
         "transmission_score": 75.4,
         "quality": "CLEAN",
         "broker_strict": false,
@@ -1026,9 +986,9 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "3 engine failures (1 timeout/abort)."
+          "detail": "3/3 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -1041,7 +1001,7 @@
       "id": "UNDERWATER_SECURITY",
       "label": "Mine / underwater security",
       "tier": "B",
-      "grade": "C",
+      "grade": "A-",
       "companies": {
         "seed_count": 7,
         "target": 7,
@@ -1062,32 +1022,33 @@
       },
       "search": {
         "configured_queries": 4,
-        "reported_queries": 2,
+        "reported_queries": 3,
         "reported_phases": [
-          "LEAD"
+          "LEAD",
+          "CONFIRM"
         ],
-        "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 2,
-        "timeouts": 2,
-        "retrieval_candidates": 6,
+        "native_hits": 1,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 0.667,
+        "engine_failures": 0,
+        "timeouts": 0,
+        "retrieval_candidates": 7,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 2,
+        "observed": 0,
         "total": 11,
         "valid": 5,
         "unique_domains": 5,
-        "state": "WATCH",
-        "causal_score": 26
+        "state": "DORMANT",
+        "causal_score": 16
       },
       "investment": {
         "action": "DO_NOT_CHASE",
-        "opportunity_score": 48,
+        "opportunity_score": 42,
         "transmission_score": 73.6,
         "quality": "CLEAN",
         "broker_strict": false,
@@ -1095,19 +1056,9 @@
       },
       "issues": [
         {
-          "code": "CONFIRM_NOT_RUN",
-          "severity": "HIGH",
-          "detail": "WATCH mechanism lacks a confirm-phase retrieval in the latest run."
-        },
-        {
-          "code": "RETRIEVER_ERRORS",
-          "severity": "MEDIUM",
-          "detail": "2 engine failures (2 timeout/abort)."
-        },
-        {
-          "code": "FALLBACK_DEPENDENT",
+          "code": "NO_OBSERVED_EVIDENCE",
           "severity": "LOW",
-          "detail": "6 fallback candidates rescued native search blindness."
+          "detail": "Candidates exist but none survived extraction/clustering as new evidence this cycle."
         }
       ]
     },
@@ -1115,7 +1066,7 @@
       "id": "AI_TIME_TO_POWER",
       "label": "AI time-to-power",
       "tier": "A",
-      "grade": "C",
+      "grade": "A-",
       "companies": {
         "seed_count": 10,
         "target": 10,
@@ -1128,40 +1079,41 @@
         "top5_direct": 5,
         "top5_symbols": [
           "GEV",
-          "POWL",
           "NVT",
+          "POWL",
           "VRT",
           "EMR"
         ]
       },
       "search": {
         "configured_queries": 4,
-        "reported_queries": 2,
+        "reported_queries": 3,
         "reported_phases": [
-          "LEAD"
+          "LEAD",
+          "CONFIRM"
         ],
-        "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 2,
-        "timeouts": 2,
-        "retrieval_candidates": 6,
-        "fallback_candidates": 6,
+        "native_hits": 2,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 0.667,
+        "engine_failures": 0,
+        "timeouts": 0,
+        "retrieval_candidates": 2,
+        "fallback_candidates": 0,
         "official_candidates": 0,
         "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 4,
+        "observed": 0,
         "total": 19,
         "valid": 19,
         "unique_domains": 15,
-        "state": "WATCH",
-        "causal_score": 37
+        "state": "DORMANT",
+        "causal_score": 24
       },
       "investment": {
-        "action": "WATCH",
-        "opportunity_score": 58,
+        "action": "RESEARCH_ONLY",
+        "opportunity_score": 52,
         "transmission_score": 83.8,
         "quality": "CLEAN",
         "broker_strict": false,
@@ -1169,19 +1121,9 @@
       },
       "issues": [
         {
-          "code": "CONFIRM_NOT_RUN",
-          "severity": "HIGH",
-          "detail": "WATCH mechanism lacks a confirm-phase retrieval in the latest run."
-        },
-        {
-          "code": "RETRIEVER_ERRORS",
-          "severity": "MEDIUM",
-          "detail": "2 engine failures (2 timeout/abort)."
-        },
-        {
-          "code": "FALLBACK_DEPENDENT",
+          "code": "NO_OBSERVED_EVIDENCE",
           "severity": "LOW",
-          "detail": "6 fallback candidates rescued native search blindness."
+          "detail": "Candidates exist but none survived extraction/clustering as new evidence this cycle."
         }
       ]
     },
@@ -1189,7 +1131,7 @@
       "id": "AI_GHOST_DEMAND",
       "label": "AI ghost demand",
       "tier": "B",
-      "grade": "B",
+      "grade": "A",
       "companies": {
         "seed_count": 8,
         "target": 8,
@@ -1202,8 +1144,8 @@
         "top5_direct": 5,
         "top5_symbols": [
           "GEV",
-          "POWL",
           "NVT",
+          "POWL",
           "VRT",
           "HUBB"
         ]
@@ -1215,45 +1157,34 @@
           "LEAD",
           "CONFIRM"
         ],
-        "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 3,
-        "timeouts": 2,
-        "retrieval_candidates": 6,
+        "native_hits": 1,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 0.667,
+        "engine_failures": 0,
+        "timeouts": 0,
+        "retrieval_candidates": 7,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
         "observed": 2,
-        "total": 8,
+        "total": 10,
         "valid": 8,
         "unique_domains": 8,
         "state": "WATCH",
-        "causal_score": 39
+        "causal_score": 32
       },
       "investment": {
         "action": "WATCH",
-        "opportunity_score": 58,
+        "opportunity_score": 54,
         "transmission_score": 79.2,
         "quality": "CLEAN",
         "broker_strict": false,
         "broker_verified_top5": 0
       },
-      "issues": [
-        {
-          "code": "RETRIEVER_ERRORS",
-          "severity": "MEDIUM",
-          "detail": "3 engine failures (2 timeout/abort)."
-        },
-        {
-          "code": "FALLBACK_DEPENDENT",
-          "severity": "LOW",
-          "detail": "6 fallback candidates rescued native search blindness."
-        }
-      ]
+      "issues": []
     },
     {
       "id": "BEHIND_METER_AI_POWER",
@@ -1273,8 +1204,8 @@
         "top5_symbols": [
           "GEV",
           "BE",
-          "VRT",
           "CMI",
+          "VRT",
           "CAT"
         ]
       },
@@ -1286,27 +1217,27 @@
           "CONFIRM"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 3,
-        "timeouts": 2,
+        "zero_native_queries": 3,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 3,
+        "observed": 0,
         "total": 11,
         "valid": 11,
         "unique_domains": 11,
-        "state": "WATCH",
-        "causal_score": 28
+        "state": "DORMANT",
+        "causal_score": 17
       },
       "investment": {
-        "action": "WATCH",
-        "opportunity_score": 53,
+        "action": "RESEARCH_ONLY",
+        "opportunity_score": 47,
         "transmission_score": 79.6,
         "quality": "CLEAN",
         "broker_strict": false,
@@ -1314,78 +1245,9 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "3 engine failures (2 timeout/abort)."
-        },
-        {
-          "code": "FALLBACK_DEPENDENT",
-          "severity": "LOW",
-          "detail": "6 fallback candidates rescued native search blindness."
-        }
-      ]
-    },
-    {
-      "id": "ROBOTICS_ACTUATOR_SCALE",
-      "label": "Robotics actuator scale",
-      "tier": "C",
-      "grade": "A-",
-      "companies": {
-        "seed_count": 8,
-        "target": 8,
-        "min_seed_count": 6,
-        "direct_seed_count": 5,
-        "min_direct_count": 4,
-        "proxy_seed_count": 3,
-        "ranked_pool_count": 8,
-        "top5_count": 5,
-        "top5_direct": 5,
-        "top5_symbols": [
-          "TER",
-          "RRX",
-          "PH",
-          "ROK",
-          "SHA0.DE"
-        ]
-      },
-      "search": {
-        "configured_queries": 4,
-        "reported_queries": 2,
-        "reported_phases": [
-          "LEAD"
-        ],
-        "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 2,
-        "timeouts": 0,
-        "retrieval_candidates": 6,
-        "fallback_candidates": 6,
-        "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
-        "last_web_rescue_added": 6
-      },
-      "evidence": {
-        "observed": 0,
-        "total": 2,
-        "valid": 2,
-        "unique_domains": 2,
-        "state": "DORMANT",
-        "causal_score": 15
-      },
-      "investment": {
-        "action": "RESEARCH_ONLY",
-        "opportunity_score": 44,
-        "transmission_score": 78.4,
-        "quality": "CLEAN",
-        "broker_strict": false,
-        "broker_verified_top5": 0
-      },
-      "issues": [
-        {
-          "code": "RETRIEVER_ERRORS",
-          "severity": "LOW",
-          "detail": "2 engine failures (0 timeout/abort)."
+          "detail": "3/3 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -1400,26 +1262,26 @@
       ]
     },
     {
-      "id": "ROBOTICS_DECOUPLING",
-      "label": "Robotics decoupling",
-      "tier": "B",
-      "grade": "C",
+      "id": "ROBOTICS_ACTUATOR_SCALE",
+      "label": "Robotics actuator scale",
+      "tier": "C",
+      "grade": "B",
       "companies": {
         "seed_count": 8,
         "target": 8,
         "min_seed_count": 6,
-        "direct_seed_count": 6,
+        "direct_seed_count": 5,
         "min_direct_count": 4,
-        "proxy_seed_count": 2,
+        "proxy_seed_count": 3,
         "ranked_pool_count": 8,
         "top5_count": 5,
-        "top5_direct": 4,
+        "top5_direct": 5,
         "top5_symbols": [
           "TER",
           "RRX",
+          "SHA0.DE",
           "ROK",
-          "PH",
-          "AME"
+          "PH"
         ]
       },
       "search": {
@@ -1429,42 +1291,107 @@
           "LEAD"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 2,
-        "timeouts": 2,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 5,
-        "total": 11,
-        "valid": 11,
-        "unique_domains": 9,
-        "state": "WATCH",
-        "causal_score": 31
+        "observed": 1,
+        "total": 3,
+        "valid": 3,
+        "unique_domains": 3,
+        "state": "DORMANT",
+        "causal_score": 21
       },
       "investment": {
-        "action": "WATCH",
-        "opportunity_score": 51,
-        "transmission_score": 72.8,
+        "action": "DO_NOT_CHASE",
+        "opportunity_score": 46,
+        "transmission_score": 78.4,
         "quality": "CLEAN",
         "broker_strict": false,
         "broker_verified_top5": 0
       },
       "issues": [
         {
-          "code": "CONFIRM_NOT_RUN",
-          "severity": "HIGH",
-          "detail": "WATCH mechanism lacks a confirm-phase retrieval in the latest run."
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
+          "severity": "MEDIUM",
+          "detail": "2/2 executed queries returned zero native-engine hits."
         },
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "FALLBACK_DEPENDENT",
+          "severity": "LOW",
+          "detail": "6 fallback candidates rescued native search blindness."
+        }
+      ]
+    },
+    {
+      "id": "ROBOTICS_DECOUPLING",
+      "label": "Robotics decoupling",
+      "tier": "B",
+      "grade": "B",
+      "companies": {
+        "seed_count": 8,
+        "target": 8,
+        "min_seed_count": 6,
+        "direct_seed_count": 6,
+        "min_direct_count": 4,
+        "proxy_seed_count": 2,
+        "ranked_pool_count": 8,
+        "top5_count": 5,
+        "top5_direct": 5,
+        "top5_symbols": [
+          "TER",
+          "RRX",
+          "ROK",
+          "PH",
+          "SHA0.DE"
+        ]
+      },
+      "search": {
+        "configured_queries": 4,
+        "reported_queries": 3,
+        "reported_phases": [
+          "LEAD",
+          "CONFIRM"
+        ],
+        "native_hits": 0,
+        "zero_native_queries": 3,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
+        "retrieval_candidates": 6,
+        "fallback_candidates": 6,
+        "official_candidates": 0,
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
+        "last_web_rescue_added": 6
+      },
+      "evidence": {
+        "observed": 2,
+        "total": 11,
+        "valid": 11,
+        "unique_domains": 10,
+        "state": "WATCH",
+        "causal_score": 29
+      },
+      "investment": {
+        "action": "DO_NOT_CHASE",
+        "opportunity_score": 48,
+        "transmission_score": 73.4,
+        "quality": "CLEAN",
+        "broker_strict": false,
+        "broker_verified_top5": 0
+      },
+      "issues": [
+        {
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "2 engine failures (2 timeout/abort)."
+          "detail": "3/3 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -1489,9 +1416,9 @@
         "top5_count": 5,
         "top5_direct": 0,
         "top5_symbols": [
+          "NDAQ",
           "CBOE",
           "CME",
-          "NDAQ",
           "IBKR",
           "ICE"
         ]
@@ -1503,28 +1430,28 @@
           "LEAD",
           "CONFIRM"
         ],
-        "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 3,
-        "timeouts": 2,
-        "retrieval_candidates": 6,
-        "fallback_candidates": 6,
+        "native_hits": 2,
+        "zero_native_queries": 1,
+        "zero_native_ratio": 0.333,
+        "engine_failures": 0,
+        "timeouts": 0,
+        "retrieval_candidates": 2,
+        "fallback_candidates": 0,
         "official_candidates": 0,
         "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 3,
-        "total": 16,
-        "valid": 7,
-        "unique_domains": 7,
-        "state": "ARMING",
-        "causal_score": 57
+        "observed": 2,
+        "total": 15,
+        "valid": 6,
+        "unique_domains": 6,
+        "state": "WATCH",
+        "causal_score": 44
       },
       "investment": {
-        "action": "SCOUT_WINDOW",
-        "opportunity_score": 54,
+        "action": "WATCH",
+        "opportunity_score": 47,
         "transmission_score": 45,
         "quality": "WEAK",
         "broker_strict": false,
@@ -1535,16 +1462,6 @@
           "code": "DIRECT_EXPOSURE_THIN",
           "severity": "HIGH",
           "detail": "0 DIRECT candidates; target-aware minimum 3."
-        },
-        {
-          "code": "RETRIEVER_ERRORS",
-          "severity": "MEDIUM",
-          "detail": "3 engine failures (2 timeout/abort)."
-        },
-        {
-          "code": "FALLBACK_DEPENDENT",
-          "severity": "LOW",
-          "detail": "6 fallback candidates rescued native search blindness."
         },
         {
           "code": "TOP5_DIRECT_THIN",
@@ -1569,11 +1486,11 @@
         "top5_count": 5,
         "top5_direct": 0,
         "top5_symbols": [
-          "ARES",
           "KKR",
           "OWL",
           "APO",
-          "BX"
+          "BX",
+          "ARES"
         ]
       },
       "search": {
@@ -1583,13 +1500,13 @@
           "LEAD",
           "CONFIRM"
         ],
-        "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 3,
-        "timeouts": 2,
-        "retrieval_candidates": 6,
-        "fallback_candidates": 6,
+        "native_hits": 5,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 0.667,
+        "engine_failures": 0,
+        "timeouts": 0,
+        "retrieval_candidates": 5,
+        "fallback_candidates": 0,
         "official_candidates": 0,
         "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
         "last_web_rescue_added": 6
@@ -1600,11 +1517,11 @@
         "valid": 6,
         "unique_domains": 4,
         "state": "WATCH",
-        "causal_score": 31
+        "causal_score": 28
       },
       "investment": {
         "action": "WATCH",
-        "opportunity_score": 39,
+        "opportunity_score": 38,
         "transmission_score": 41.4,
         "quality": "WEAK",
         "broker_strict": false,
@@ -1615,16 +1532,6 @@
           "code": "DIRECT_EXPOSURE_THIN",
           "severity": "HIGH",
           "detail": "0 DIRECT candidates; target-aware minimum 3."
-        },
-        {
-          "code": "RETRIEVER_ERRORS",
-          "severity": "MEDIUM",
-          "detail": "3 engine failures (2 timeout/abort)."
-        },
-        {
-          "code": "FALLBACK_DEPENDENT",
-          "severity": "LOW",
-          "detail": "6 fallback candidates rescued native search blindness."
         },
         {
           "code": "NO_OBSERVED_EVIDENCE",
@@ -1668,27 +1575,27 @@
           "LEAD"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 2,
-        "timeouts": 2,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 1,
-        "total": 1,
-        "valid": 0,
-        "unique_domains": 0,
-        "state": "UNKNOWN",
-        "causal_score": 0
+        "observed": 2,
+        "total": 2,
+        "valid": 2,
+        "unique_domains": 2,
+        "state": "DORMANT",
+        "causal_score": 23
       },
       "investment": {
         "action": "DO_NOT_CHASE",
-        "opportunity_score": 35,
+        "opportunity_score": 46,
         "transmission_score": 78.2,
         "quality": "CLEAN",
         "broker_strict": false,
@@ -1696,9 +1603,9 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "2 engine failures (2 timeout/abort)."
+          "detail": "2/2 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -1711,7 +1618,7 @@
       "id": "NUCLEAR_FUEL_SOVEREIGNTY",
       "label": "Nuclear fuel sovereignty",
       "tier": "C",
-      "grade": "B",
+      "grade": "A",
       "companies": {
         "seed_count": 8,
         "target": 8,
@@ -1737,24 +1644,24 @@
           "LEAD",
           "CONFIRM"
         ],
-        "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 3,
-        "timeouts": 3,
-        "retrieval_candidates": 6,
-        "fallback_candidates": 6,
+        "native_hits": 5,
+        "zero_native_queries": 1,
+        "zero_native_ratio": 0.333,
+        "engine_failures": 0,
+        "timeouts": 0,
+        "retrieval_candidates": 5,
+        "fallback_candidates": 0,
         "official_candidates": 0,
         "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
         "observed": 4,
-        "total": 10,
-        "valid": 10,
-        "unique_domains": 9,
+        "total": 12,
+        "valid": 12,
+        "unique_domains": 10,
         "state": "ARMING",
-        "causal_score": 57
+        "causal_score": 58
       },
       "investment": {
         "action": "SCOUT_WINDOW",
@@ -1764,24 +1671,13 @@
         "broker_strict": false,
         "broker_verified_top5": 0
       },
-      "issues": [
-        {
-          "code": "RETRIEVER_ERRORS",
-          "severity": "MEDIUM",
-          "detail": "3 engine failures (3 timeout/abort)."
-        },
-        {
-          "code": "FALLBACK_DEPENDENT",
-          "severity": "LOW",
-          "detail": "6 fallback candidates rescued native search blindness."
-        }
-      ]
+      "issues": []
     },
     {
       "id": "MILITARY_ENERGY_AUTONOMY",
       "label": "Military energy autonomy",
       "tier": "C",
-      "grade": "B",
+      "grade": "C",
       "companies": {
         "seed_count": 7,
         "target": 7,
@@ -1802,33 +1698,32 @@
       },
       "search": {
         "configured_queries": 4,
-        "reported_queries": 3,
+        "reported_queries": 2,
         "reported_phases": [
-          "LEAD",
-          "CONFIRM"
+          "LEAD"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 3,
-        "timeouts": 3,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
-        "observed": 6,
-        "total": 15,
-        "valid": 13,
-        "unique_domains": 12,
-        "state": "DORMANT",
-        "causal_score": 24
+        "observed": 1,
+        "total": 13,
+        "valid": 11,
+        "unique_domains": 10,
+        "state": "WATCH",
+        "causal_score": 26
       },
       "investment": {
-        "action": "RESEARCH_ONLY",
-        "opportunity_score": 47,
+        "action": "WATCH",
+        "opportunity_score": 48,
         "transmission_score": 68.4,
         "quality": "MIXED",
         "broker_strict": false,
@@ -1836,9 +1731,14 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "CONFIRM_NOT_RUN",
+          "severity": "HIGH",
+          "detail": "WATCH mechanism lacks a confirm-phase retrieval in the latest run."
+        },
+        {
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "3 engine failures (3 timeout/abort)."
+          "detail": "2/2 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -1864,41 +1764,40 @@
         "top5_direct": 5,
         "top5_symbols": [
           "KOG.OL",
-          "HO.PA",
-          "LDO.MI",
+          "RHM.DE",
           "RR.L",
-          "RHM.DE"
+          "HO.PA",
+          "LDO.MI"
         ]
       },
       "search": {
         "configured_queries": 4,
-        "reported_queries": 3,
+        "reported_queries": 2,
         "reported_phases": [
-          "LEAD",
-          "CONFIRM"
+          "LEAD"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 3,
-        "timeouts": 3,
+        "zero_native_queries": 2,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
         "observed": 2,
         "total": 10,
-        "valid": 10,
-        "unique_domains": 10,
+        "valid": 8,
+        "unique_domains": 8,
         "state": "DORMANT",
-        "causal_score": 10
+        "causal_score": 16
       },
       "investment": {
-        "action": "RESEARCH_ONLY",
-        "opportunity_score": 42,
+        "action": "DO_NOT_CHASE",
+        "opportunity_score": 44,
         "transmission_score": 78.6,
         "quality": "CLEAN",
         "broker_strict": false,
@@ -1906,9 +1805,9 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "3 engine failures (3 timeout/abort)."
+          "detail": "2/2 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
@@ -1934,10 +1833,10 @@
         "top5_direct": 5,
         "top5_symbols": [
           "BORR",
-          "ACDC",
           "BKR",
-          "OIS",
-          "HAL"
+          "ACDC",
+          "HAL",
+          "OIS"
         ]
       },
       "search": {
@@ -1948,27 +1847,27 @@
           "CONFIRM"
         ],
         "native_hits": 0,
-        "zero_native_queries": 0,
-        "zero_native_ratio": 0,
-        "engine_failures": 5,
-        "timeouts": 3,
+        "zero_native_queries": 5,
+        "zero_native_ratio": 1,
+        "engine_failures": 0,
+        "timeouts": 0,
         "retrieval_candidates": 6,
         "fallback_candidates": 6,
         "official_candidates": 0,
-        "last_web_rescue_at": "2026-12-16T21:10:01.036Z",
+        "last_web_rescue_at": "2026-12-17T05:48:47.460Z",
         "last_web_rescue_added": 6
       },
       "evidence": {
         "observed": 3,
-        "total": 9,
-        "valid": 9,
-        "unique_domains": 8,
+        "total": 10,
+        "valid": 10,
+        "unique_domains": 9,
         "state": "WATCH",
         "causal_score": 29
       },
       "investment": {
         "action": "WATCH",
-        "opportunity_score": 51,
+        "opportunity_score": 52,
         "transmission_score": 78.4,
         "quality": "CLEAN",
         "broker_strict": false,
@@ -1976,9 +1875,9 @@
       },
       "issues": [
         {
-          "code": "RETRIEVER_ERRORS",
+          "code": "NATIVE_SEARCH_MOSTLY_ZERO",
           "severity": "MEDIUM",
-          "detail": "5 engine failures (3 timeout/abort)."
+          "detail": "5/5 executed queries returned zero native-engine hits."
         },
         {
           "code": "FALLBACK_DEPENDENT",
