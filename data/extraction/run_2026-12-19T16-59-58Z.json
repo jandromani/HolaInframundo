@@ -1,0 +1,3909 @@
+{
+  "version": "2.4.0",
+  "run_id": "run_2026-12-19T16-59-58Z",
+  "generated_at": "2026-12-19T17:08:32.105Z",
+  "model_chain": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b"
+  ],
+  "concurrency": 3,
+  "repair_policy": {
+    "local_syntax_repair": true,
+    "llm_repair_attempts": 1,
+    "response_healing_account_plugin": "recommended"
+  },
+  "quota": {
+    "extraction_daily_cap": 124,
+    "remaining_before": 68,
+    "run_cap": 60,
+    "selected": 26,
+    "paid_cap_usd": 0.05,
+    "paid_before_usd": 0.007791,
+    "paid_after_usd": 0.01094
+  },
+  "mechanisms": {
+    "JAPAN_CARRY_UNWIND": {
+      "id": "JAPAN_CARRY_UNWIND",
+      "label": "Japan carry unwind",
+      "tier": "A",
+      "summary": "The available evidence indicates that the Bank of Japan (BoJ) raised its policy rate to 1.5 % on 18 December 2026, marking the third rate hike of the year and the most aggressive tightening since 1989. Following the hike, Japanese government bond yields pulled back from session highs, and the yen pared some of its gains. These facts provide a mixed picture: the BoJ’s tightening stance suggests potential for higher yields, yet the immediate market reaction shows a retreat in yields and a weakening of the yen.",
+      "evidence": [
+        {
+          "candidate_id": "3d999321a9187ff5aa07",
+          "query_id": "JAPAN_CARRY_UNWIND:lead:boj_signal",
+          "phase": "LEAD",
+          "signal": "BOJ_TIGHTENING",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "The Bank of Japan raised its policy rate to 1.5 % on 18 December 2026.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "BoJ rate hike",
+          "source_url": "https://rosa-roubini.com/wp-content/uploads/2026/12/BoJ-Review-BRNB-18Dec26.pdf",
+          "source_name": "Review: BoJ Hikes Rates in December, With More Tightening In the Pipeline — 18 December 2026",
+          "source_domain": "rosa-roubini.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000155,
+      "usage": {
+        "prompt_tokens": 2130,
+        "completion_tokens": 1300,
+        "total_tokens": 3430,
+        "cost": 0.000154764,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 64,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000154764,
+          "upstream_inference_prompt_cost": 0.000037764,
+          "upstream_inference_completions_cost": 0.000117
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1023,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 7,
+      "official_candidate_count": 1,
+      "query_trace": [
+        {
+          "query_id": "JAPAN_CARRY_UNWIND:lead:boj_signal",
+          "phase": "LEAD",
+          "signal": "BOJ_TIGHTENING",
+          "q": "Bank of Japan rate hike hawkish JGB purchase reduction inflation wage policy",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:23.733Z",
+          "finished_at": "2026-12-19T17:01:24.008Z"
+        },
+        {
+          "query_id": "JAPAN_CARRY_UNWIND:lead:japan_flows",
+          "phase": "LEAD",
+          "signal": "CAPITAL_REPATRIATION",
+          "q": "Japan investors sell foreign bonds buy JGB weekly securities flows Ministry Finance",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:24.008Z",
+          "finished_at": "2026-12-19T17:01:24.578Z"
+        },
+        {
+          "query_id": "JAPAN_CARRY_UNWIND:confirm:jgb_yen",
+          "phase": "CONFIRM",
+          "signal": "JGB_YEN_CONFIRM",
+          "q": "JGB 10 year 30 year yield yen USDJPY carry trade unwind",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:24.578Z",
+          "finished_at": "2026-12-19T17:01:25.041Z"
+        }
+      ]
+    },
+    "AI_TIME_TO_POWER": {
+      "id": "AI_TIME_TO_POWER",
+      "label": "AI time-to-power",
+      "tier": "A",
+      "summary": "Evidence indicates power interconnection constraints are significant for AI infrastructure.",
+      "evidence": [
+        {
+          "candidate_id": "5c97152dae8bb0f30573",
+          "query_id": "AI_TIME_TO_POWER:lead:grid_deposit",
+          "phase": "LEAD",
+          "signal": "REAL_POWER_COMMITMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "ERCOT has introduced a new queue slot market to manage power commitments for large loads.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Powerstack: ERCOT’s new queue slot market",
+          "source_url": "https://powerstack.currence.ai/p/powerstack-ercots-new-queue-slot-market",
+          "source_name": "Powerstack: ERCOT’s new queue slot market",
+          "source_domain": "powerstack.currence.ai",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "d4ce26e59ae6f15a1d86",
+          "query_id": "AI_TIME_TO_POWER:lead:grid_deposit",
+          "phase": "LEAD",
+          "signal": "REAL_POWER_COMMITMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Cipher Digital received final Base Load classification for its 1 GW Colchis data center site in ERCOT.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "County-Sited $10 Billion Data Center Passes Major ERCOT Hurdle",
+          "source_url": "https://sanangelolive.com/news/business/2026-12-18/county-sited-10-billion-data-center-passes-major-ercot-hurdle",
+          "source_name": "County-Sited $10 Billion Data Center Passes Major ERCOT Hurdle",
+          "source_domain": "sanangelolive.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "abc885e7d476d096bc30",
+          "query_id": "AI_TIME_TO_POWER:lead:grid_deposit",
+          "phase": "LEAD",
+          "signal": "REAL_POWER_COMMITMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Texas Public Utility Commission approved a 15-year transmission cost rule for data centers.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Texas Sets a 15-Year Transmission Floor for Data Centers | The Grid Report",
+          "source_url": "https://www.barrioenergy.com/news/article-78-texas-sets-15-year-transmission-floor-data-centers",
+          "source_name": "Texas Sets a 15-Year Transmission Floor for Data Centers | The Grid Report",
+          "source_domain": "barrioenergy.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "ffdb672a32f165d440e1",
+          "query_id": "AI_TIME_TO_POWER:lead:grid_deposit",
+          "phase": "LEAD",
+          "signal": "REAL_POWER_COMMITMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "PUCT adopted a transmission cost recovery rule with a large load minimum billing demand of 85% for 15 years.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Meeting Report: Public Utility Commission of Texas, December 17, 2026",
+          "source_url": "https://datacenters.cutrerlabs.com/reports/puct-open-meeting-2026-12-17",
+          "source_name": "Meeting Report: Public Utility Commission of Texas, December 17, 2026 | Texas AI Data Center Intelligence Hub",
+          "source_domain": "datacenters.cutrerlabs.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "b857216e93477270b61a",
+          "query_id": "AI_TIME_TO_POWER:lead:grid_deposit",
+          "phase": "LEAD",
+          "signal": "REAL_POWER_COMMITMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "PJM warned that it could order data centers to disconnect during extreme demand as early as summer 2027.",
+          "direction": "DOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Morning Briefing Friday, December 18, 2026 | Data Centers | Central Intelligence",
+          "source_url": "https://centralintelligence.co/datacenters/briefings/20261218",
+          "source_name": "Morning Briefing Friday, December 18, 2026 | Data Centers | Central Intelligence",
+          "source_domain": "centralintelligence.co",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "018ad0cbe7ed758fa984",
+          "query_id": "AI_TIME_TO_POWER:lead:grid_deposit",
+          "phase": "LEAD",
+          "signal": "REAL_POWER_COMMITMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Entergy secured approval for seven natural gas plants to power Meta's 5 GW Hyperion data center campus.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Data Center Results Weekly Briefing | December 18, 2026",
+          "source_url": "https://datacenterresults.com/wp-content/uploads/2026/12/DCR_Newsletter_2026-12-18.html",
+          "source_name": "Data Center Results Weekly Briefing | December 18, 2026",
+          "source_domain": "datacenterresults.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000142,
+      "usage": {
+        "prompt_tokens": 2091,
+        "completion_tokens": 1248,
+        "total_tokens": 3339,
+        "cost": 0.000141627,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000141627,
+          "upstream_inference_prompt_cost": 0.000035547,
+          "upstream_inference_completions_cost": 0.00010608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 748,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "AI_TIME_TO_POWER:lead:grid_deposit",
+          "phase": "LEAD",
+          "signal": "REAL_POWER_COMMITMENT",
+          "q": "data center utility interconnection deposit substation permit transformer order gigawatt",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:20.175Z",
+          "finished_at": "2026-12-19T17:01:20.446Z"
+        },
+        {
+          "query_id": "AI_TIME_TO_POWER:lead:lead_time",
+          "phase": "LEAD",
+          "signal": "EQUIPMENT_LEAD_TIME",
+          "q": "large power transformer lead time switchgear lead time data center utility",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:20.446Z",
+          "finished_at": "2026-12-19T17:01:21.038Z"
+        },
+        {
+          "query_id": "AI_TIME_TO_POWER:confirm:power_order",
+          "phase": "CONFIRM",
+          "signal": "POWER_EQUIPMENT_ORDERS",
+          "q": "data center transformer switchgear gas turbine order backlog Powell Vertiv GE Vernova Eaton",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:21.038Z",
+          "finished_at": "2026-12-19T17:01:21.118Z"
+        }
+      ]
+    },
+    "ENERGETICS_SHORTAGE": {
+      "id": "ENERGETICS_SHORTAGE",
+      "label": "Energetics / explosives shortage",
+      "tier": "A",
+      "summary": "...",
+      "evidence": [],
+      "expected_next": [
+        "..."
+      ],
+      "invalidation": [
+        "..."
+      ],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.00009,
+      "usage": {
+        "prompt_tokens": 1753,
+        "completion_tokens": 109,
+        "total_tokens": 1862,
+        "cost": 0.00008974,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00008974,
+          "upstream_inference_prompt_cost": 0.00007012,
+          "upstream_inference_completions_cost": 0.00001962
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 5,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "ENERGETICS_SHORTAGE:lead:energetics_hire",
+          "phase": "LEAD",
+          "signal": "ENERGETICS_CAPACITY",
+          "q": "RDX HMX TNT nitrocellulose propellant energetics plant expansion hiring Europe US",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:14.729Z",
+          "finished_at": "2026-12-19T17:01:14.977Z"
+        },
+        {
+          "query_id": "ENERGETICS_SHORTAGE:lead:energetics_tender",
+          "phase": "LEAD",
+          "signal": "ENERGETICS_PROCUREMENT",
+          "q": "energetics explosive propellant procurement tender NATO ammunition supplier",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:14.978Z",
+          "finished_at": "2026-12-19T17:01:15.268Z"
+        },
+        {
+          "query_id": "ENERGETICS_SHORTAGE:confirm:energetics_award",
+          "phase": "CONFIRM",
+          "signal": "CAPACITY_AWARD",
+          "q": "government funding energetics factory Chemring CSG Rheinmetall ammunition capacity",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:15.268Z",
+          "finished_at": "2026-12-19T17:01:15.349Z"
+        }
+      ]
+    },
+    "GLOBAL_REFINANCING_STRESS": {
+      "id": "GLOBAL_REFINANCING_STRESS",
+      "label": "Global refinancing stress",
+      "tier": "A",
+      "summary": "No material evidence supporting the Global Refinancing Stress mechanism was found in the provided candidates.",
+      "evidence": [],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000052,
+      "usage": {
+        "prompt_tokens": 1772,
+        "completion_tokens": 234,
+        "total_tokens": 2006,
+        "cost": 0.00005238,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 64,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00005238,
+          "upstream_inference_prompt_cost": 0.00003132,
+          "upstream_inference_completions_cost": 0.00002106
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 185,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 7,
+      "official_candidate_count": 6,
+      "query_trace": [
+        {
+          "query_id": "GLOBAL_REFINANCING_STRESS:lead:amend_extend",
+          "phase": "LEAD",
+          "signal": "REFINANCING_FRICTION",
+          "q": "amend and extend refinancing private credit covenant maturity wall leveraged loan",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:25.041Z",
+          "finished_at": "2026-12-19T17:01:25.455Z"
+        },
+        {
+          "query_id": "GLOBAL_REFINANCING_STRESS:lead:cre_refi",
+          "phase": "LEAD",
+          "signal": "CRE_REFINANCING",
+          "q": "commercial real estate refinancing default maturity extension cap rate debt service",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:25.455Z",
+          "finished_at": "2026-12-19T17:01:25.815Z"
+        },
+        {
+          "query_id": "GLOBAL_REFINANCING_STRESS:confirm:spreads",
+          "phase": "CONFIRM",
+          "signal": "CREDIT_MARKET_STRESS",
+          "q": "high yield spread investment grade spread MOVE index Treasury 10 year 30 year refinancing",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 1,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:25.815Z",
+          "finished_at": "2026-12-19T17:01:26.108Z"
+        }
+      ]
+    },
+    "ROCKET_MOTOR_SHORTAGE": {
+      "id": "ROCKET_MOTOR_SHORTAGE",
+      "label": "Rocket motor bottleneck",
+      "tier": "A",
+      "summary": "The available evidence indicates that the U.S. is expanding its solid‑rocket motor production capacity through a new L3Harris facility in Virginia and that Congress is taking steps to diversify suppliers for critical missile rocket motors.",
+      "evidence": [
+        {
+          "candidate_id": "8eb280eacb2abae789cd",
+          "query_id": "ROCKET_MOTOR_SHORTAGE:lead:motor_permit",
+          "phase": "LEAD",
+          "signal": "MOTOR_CAPACITY",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "L3Harris is constructing a new rocket motor facility in Virginia as part of a $1 billion expansion.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://www.l3harris.com/newsroom/press-release/2026/12/l3harris-breaks-ground-1-billion-virginia-expansion",
+          "source_name": "L3Harris Breaks Ground on $1 Billion Virginia Expansion | L3Harris® Fast. Forward.",
+          "source_domain": "l3harris.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "e69b2ba68fbebcf2a343",
+          "query_id": "ROCKET_MOTOR_SHORTAGE:lead:motor_permit",
+          "phase": "LEAD",
+          "signal": "MOTOR_CAPACITY",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "L3Harris is building a $1 billion rocket motor campus in Virginia.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://www.militarytimes.com/news/pentagon-congress/2026/12/18/l3harris-breaks-ground-on-1b-rocket-motor-campus-as-defense-bill-stalls/",
+          "source_name": "L3Harris breaks ground on $1B rocket motor campus as defense bill stalls",
+          "source_domain": "militarytimes.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "1014dd83a77ef00ae4c0",
+          "query_id": "ROCKET_MOTOR_SHORTAGE:lead:motor_permit",
+          "phase": "LEAD",
+          "signal": "MOTOR_CAPACITY",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "The House and Senate FY 2027 defense authorization bills require the Pentagon to diversify suppliers of solid‑rocket motors for critical missile programs such as PAC‑3, Standard Missile‑6 and Tomahawk.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://insidedefense.com/daily-news/house-senate-defense-bills-establish-second-source-requirements-critical-missile-rocket",
+          "source_name": "House, Senate defense bills establish second-source requirements for critical missile rocket motors | InsideDefense.com",
+          "source_domain": "insidedefense.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000077,
+      "usage": {
+        "prompt_tokens": 1452,
+        "completion_tokens": 566,
+        "total_tokens": 2018,
+        "cost": 0.0000765,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 64,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0000765,
+          "upstream_inference_prompt_cost": 0.00002556,
+          "upstream_inference_completions_cost": 0.00005094
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 265,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 4,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "ROCKET_MOTOR_SHORTAGE:lead:motor_permit",
+          "phase": "LEAD",
+          "signal": "MOTOR_CAPACITY",
+          "q": "solid rocket motor factory expansion permit hiring qualification Aerojet L3Harris Northrop",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:13.800Z",
+          "finished_at": "2026-12-19T17:01:14.034Z"
+        },
+        {
+          "query_id": "ROCKET_MOTOR_SHORTAGE:lead:propellant",
+          "phase": "LEAD",
+          "signal": "PROPELLANT_INPUT",
+          "q": "ammonium perchlorate solid propellant shortage tender rocket motor supply chain",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:14.034Z",
+          "finished_at": "2026-12-19T17:01:14.491Z"
+        },
+        {
+          "query_id": "ROCKET_MOTOR_SHORTAGE:confirm:motor_award",
+          "phase": "CONFIRM",
+          "signal": "GOVERNMENT_CAPACITY_AWARD",
+          "q": "DoD investment solid rocket motor capacity L3Harris Aerojet production award",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:14.491Z",
+          "finished_at": "2026-12-19T17:01:14.729Z"
+        }
+      ]
+    },
+    "DIESEL_REFINING_CRISIS": {
+      "id": "DIESEL_REFINING_CRISIS",
+      "label": "Diesel / refining crisis",
+      "tier": "A",
+      "summary": "Evidence indicates that diesel and distillate markets are not tightening; instead, diesel exports have recovered and distillate arbitrage has improved, contradicting the diesel refining crisis mechanism.",
+      "evidence": [
+        {
+          "candidate_id": "3bb275014e2f2e521114",
+          "query_id": "OFFICIAL:EIA_TODAY:DIESEL_REFINING_CRISIS:OFFICIAL_DISTILLATE_DATA",
+          "phase": "CONFIRM",
+          "signal": "OFFICIAL_DISTILLATE_DATA",
+          "family": "OFFICIAL",
+          "fact_type": "FACT",
+          "claim": "Global seaborne diesel exports increased in October and November after disruptions, indicating a recovery in diesel flows.",
+          "direction": "DOWN",
+          "relevance": 1,
+          "contradiction": true,
+          "why_upstream": "EIA official data on diesel exports",
+          "source_url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
+          "source_name": "EIA Today in Energy",
+          "source_domain": "eia.gov",
+          "source_grade": 1,
+          "official": true,
+          "engine": "official_rss",
+          "published_at": "Thu, 17 Dec 2026 09:00:00 EST",
+          "retrieved_at": "2026-12-19T17:01:27.840Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "2b0c59b9e5c6789634ba",
+          "query_id": "DIESEL_REFINING_CRISIS:confirm:diesel_stock",
+          "phase": "CONFIRM",
+          "signal": "DISTILLATE_TIGHTNESS",
+          "family": "PRICE",
+          "fact_type": "FACT",
+          "claim": "Global distillate cracks are mixed and western arbitrage improved.",
+          "direction": "DOWN",
+          "relevance": 1,
+          "contradiction": true,
+          "why_upstream": "Quantum Commodity Intelligence report on distillate cracks and arbitrage",
+          "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQV0ZQekZYeUxEYmdVU1lxckdodGJtc240RnU1LUNrMDZpM0hXTmNNbXVSTnVJa0lzNmY2TEdXaVpRaUlaa0h5SjRiVTliTlhFVWZJem1rU1drY1JMWjh4X0xzc1Jqb2lQb2NpbjRLQm92S0c0VkpBNHpab2ozcVIxYVZGcHVmOFJFeTNzNW01SHJUeW1VTHc0?oc=5",
+          "source_name": "Quantum Commodity Intelligence",
+          "source_domain": "qcintel.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "google_news",
+          "published_at": "Fri, 18 Dec 2026 14:11:53 GMT",
+          "retrieved_at": "2026-12-19T17:01:08.560Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [
+        "3bb275014e2f2e521114",
+        "2b0c59b9e5c6789634ba"
+      ],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.00014,
+      "usage": {
+        "prompt_tokens": 1708,
+        "completion_tokens": 1300,
+        "total_tokens": 3008,
+        "cost": 0.000139536,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000139536,
+          "upstream_inference_prompt_cost": 0.000029036,
+          "upstream_inference_completions_cost": 0.0001105
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1031,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 3,
+      "official_candidate_count": 1,
+      "query_trace": [
+        {
+          "query_id": "DIESEL_REFINING_CRISIS:lead:diesel_maint",
+          "phase": "LEAD",
+          "signal": "REFINERY_AVAILABILITY",
+          "q": "refinery hydrocracker outage maintenance extension diesel gasoil jet fuel",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "error": "The operation was aborted due to timeout",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:00:53.634Z",
+          "finished_at": "2026-12-19T17:01:00.690Z"
+        },
+        {
+          "query_id": "DIESEL_REFINING_CRISIS:lead:diesel_tender",
+          "phase": "LEAD",
+          "signal": "PHYSICAL_CARGO_DEMAND",
+          "q": "diesel gasoil jet fuel tender cargo Mediterranean Europe Turkey",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "error": "The operation was aborted due to timeout",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:00.690Z",
+          "finished_at": "2026-12-19T17:01:07.749Z"
+        },
+        {
+          "query_id": "DIESEL_REFINING_CRISIS:lead:france_retail_shortage",
+          "phase": "LEAD",
+          "signal": "RETAIL_FUEL_AVAILABILITY",
+          "q": "France diesel station shortages purchase limits fuel rationing TotalEnergies prix-carburants.gouv.fr gazole rupture",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:07.749Z",
+          "finished_at": "2026-12-19T17:01:08.042Z"
+        },
+        {
+          "query_id": "DIESEL_REFINING_CRISIS:lead:eu_diesel_policy",
+          "phase": "LEAD",
+          "signal": "POLICY_SUPPLY_RESPONSE",
+          "q": "France EU emergency diesel fuel quality waiver B7 B10 kerosene desulphurisation refinery rules supply shortage",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:08.042Z",
+          "finished_at": "2026-12-19T17:01:08.560Z"
+        },
+        {
+          "query_id": "DIESEL_REFINING_CRISIS:confirm:diesel_stock",
+          "phase": "CONFIRM",
+          "signal": "DISTILLATE_TIGHTNESS",
+          "q": "ARA gasoil stocks distillate inventories diesel crack Brent Europe Singapore gasoil crack",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 2,
+              "cached": true,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:08.560Z",
+          "finished_at": "2026-12-19T17:01:08.641Z"
+        },
+        {
+          "query_id": "DIESEL_REFINING_CRISIS:confirm:eu_station_data",
+          "phase": "CONFIRM",
+          "signal": "OFFICIAL_RETAIL_AVAILABILITY",
+          "q": "France official fuel station availability diesel shortages gazole rupture stations data economie gouv",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:08.641Z",
+          "finished_at": "2026-12-19T17:01:08.721Z"
+        }
+      ]
+    },
+    "PRODUCT_TANKER_TONMILES": {
+      "id": "PRODUCT_TANKER_TONMILES",
+      "label": "Product tanker ton-miles",
+      "tier": "A",
+      "summary": "Evidence shows a product tanker cargo traveling from Russia to Brazil, indicating longer product tanker ton-miles.",
+      "evidence": [
+        {
+          "candidate_id": "ab1478fb3b61bef3b7a3",
+          "query_id": "PRODUCT_TANKER_TONMILES:lead:mr_fixture",
+          "phase": "LEAD",
+          "signal": "MR_FIXTURES",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Product tanker Agioi Fanendes transported diesel from Russia to Brazil, covering a long distance.",
+          "direction": "UP",
+          "relevance": 0.8,
+          "contradiction": false,
+          "why_upstream": "The cargo moved from Russia to Brazil, a long route, indicating increased product tanker ton-miles.",
+          "source_url": "https://vesselhunter.io/news/agioi-fanendes-russian-diesel-us-cargo-diverted-brazil",
+          "source_name": "Agioi Fanendes takes Russian diesel to Brazil, not US",
+          "source_domain": "vesselhunter.io",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000119,
+      "usage": {
+        "prompt_tokens": 2105,
+        "completion_tokens": 978,
+        "total_tokens": 3083,
+        "cost": 0.000118915,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000118915,
+          "upstream_inference_prompt_cost": 0.000035785,
+          "upstream_inference_completions_cost": 0.00008313
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 845,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "PRODUCT_TANKER_TONMILES:lead:mr_fixture",
+          "phase": "LEAD",
+          "signal": "MR_FIXTURES",
+          "q": "MR tanker fixture diesel cargo US Gulf Europe India Europe Cape route",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:08.726Z",
+          "finished_at": "2026-12-19T17:01:09.226Z"
+        },
+        {
+          "query_id": "PRODUCT_TANKER_TONMILES:lead:war_risk",
+          "phase": "LEAD",
+          "signal": "SHIPPING_RISK",
+          "q": "tanker war risk premium P&I Hormuz exclusion charter cancellation Fujairah",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:09.226Z",
+          "finished_at": "2026-12-19T17:01:09.501Z"
+        },
+        {
+          "query_id": "PRODUCT_TANKER_TONMILES:confirm:mr_tce",
+          "phase": "CONFIRM",
+          "signal": "FREIGHT_RATES",
+          "q": "MR tanker TCE rates LR1 LR2 rates ton miles product tanker utilization",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:09.501Z",
+          "finished_at": "2026-12-19T17:01:09.744Z"
+        }
+      ]
+    },
+    "CEYHAN_BYPASS": {
+      "id": "CEYHAN_BYPASS",
+      "label": "Ceyhan / Kurdistan bypass",
+      "tier": "A",
+      "summary": "Trucks haul 200,000 barrels per day of Basra oil north to the Ceyhan pipeline route, indicating sustained physical flow through Iraq to Turkey.",
+      "evidence": [
+        {
+          "candidate_id": "47e35c46a46b82996b48",
+          "query_id": "CEYHAN_BYPASS:lead:iraq_turkey",
+          "phase": "LEAD",
+          "signal": "POLITICAL_CLEARANCE",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Trucks haul 200,000 barrels per day of Basra oil north to the Ceyhan pipeline route",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "The claim reports a daily movement of 200,000 barrels of Basra oil via trucks to northern Iraq, where it is intended to be pumped into the pipeline system to Turkey's Ceyhan port, directly supporting the physical flow mechanism.",
+          "source_url": "https://video-agencyia.iq/EN/Detail/100986/basra-oil-trucked-north-to-ceyhan-port",
+          "source_name": "Trucks haul 200,000 barrels a day of Basra oil north to Ceyhan pipeline route | Video Agency News",
+          "source_domain": "video-agencyia.iq",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000079,
+      "usage": {
+        "prompt_tokens": 2323,
+        "completion_tokens": 463,
+        "total_tokens": 2786,
+        "cost": 0.000078846,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000078846,
+          "upstream_inference_prompt_cost": 0.000039491,
+          "upstream_inference_completions_cost": 0.000039355
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 292,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "CEYHAN_BYPASS:lead:iraq_turkey",
+          "phase": "LEAD",
+          "signal": "POLITICAL_CLEARANCE",
+          "q": "Iraq Turkey pipeline Ceyhan agreement Kurdish oil payments SOMO export settlement",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:11.240Z",
+          "finished_at": "2026-12-19T17:01:11.503Z"
+        },
+        {
+          "query_id": "CEYHAN_BYPASS:lead:kurd_prod",
+          "phase": "LEAD",
+          "signal": "KURDISTAN_PRODUCTION",
+          "q": "Kurdistan oil production restart DNO Gulf Keystone Genel pipeline Ceyhan",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:11.503Z",
+          "finished_at": "2026-12-19T17:01:11.882Z"
+        }
+      ]
+    },
+    "ARSENAL_DEPLETION": {
+      "id": "ARSENAL_DEPLETION",
+      "label": "Arsenal depletion / replenishment",
+      "tier": "A",
+      "summary": "Evidence that the U.S. Army increased production of 155mm howitzer shells in response to inventory constraints caused by a demand spike amid Russia's war.",
+      "evidence": [
+        {
+          "candidate_id": "66546311d56dc16c536c",
+          "query_id": "ARSENAL_DEPLETION:lead:proc_rfq",
+          "phase": "LEAD",
+          "signal": "PROCUREMENT_CHANGE",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "The U.S. Army increased production of 155mm howitzer shells due to a demand spike amid Russia’s war.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Demand spiked amid Russia’s war, indicating inventory constraints.",
+          "source_url": "https://www.defenseone.com/business/2026/12/defense-business-brief-11-armys-chief-weapons-buyer/417855/",
+          "source_name": "Defense Business Brief: 1:1 with the Army’s chief weapons buyer - Defense One",
+          "source_domain": "defenseone.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.00013,
+      "usage": {
+        "prompt_tokens": 2148,
+        "completion_tokens": 1102,
+        "total_tokens": 3250,
+        "cost": 0.000130186,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000130186,
+          "upstream_inference_prompt_cost": 0.000036516,
+          "upstream_inference_completions_cost": 0.00009367
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 969,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "ARSENAL_DEPLETION:lead:proc_rfq",
+          "phase": "LEAD",
+          "signal": "PROCUREMENT_CHANGE",
+          "q": "Pentagon RFQ multiyear procurement Patriot THAAD Tomahawk SM-6 AMRAAM JASSM LRASM 155mm",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:13.245Z",
+          "finished_at": "2026-12-19T17:01:13.563Z"
+        },
+        {
+          "query_id": "ARSENAL_DEPLETION:lead:inventory",
+          "phase": "LEAD",
+          "signal": "INVENTORY_STRESS",
+          "q": "Patriot THAAD interceptor inventory stockpile depletion production target Pentagon",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:13.563Z",
+          "finished_at": "2026-12-19T17:01:13.799Z"
+        }
+      ]
+    },
+    "RARE_EARTH_MAGNET_SHORTAGE": {
+      "id": "RARE_EARTH_MAGNET_SHORTAGE",
+      "label": "Rare-earth magnets",
+      "tier": "B",
+      "summary": "The available evidence focuses on export restrictions and price movements for rare‑earth elements, particularly dysprosium and terbium, rather than on a specific bottleneck in mining, separation, refining or magnet production. The claims below capture the atomic statements that can be directly supported by the cited candidates.",
+      "evidence": [
+        {
+          "candidate_id": "c62b4f97572d15b8fd97",
+          "query_id": "RARE_EARTH_MAGNET_SHORTAGE:lead:china_license",
+          "phase": "LEAD",
+          "signal": "EXPORT_RESTRICTION",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Rare‑earth prices were stable with divergence this week: terbium oxide FOB rose by $15/kg, neodymium oxide CIF Rotterdam fell by $5/kg, and most other products remained flat.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://news.metal.com/newscontent/FS4VMQ4MJYNULITOULTNMDTKR6ALQVFV4N4QQWI-smm-rare-earth-weekly-price-divergence-between-light-and-heavy-rare-earths-ex-china-recycling-and-strategic-projects-advance-intensively",
+          "source_name": "SMM Rare Earth Weekly: Price Divergence Between Light and Heavy Rare Earths, Ex-China Recycling and Strategic Projects Advance Intensively - Shanghai Metals Market (SMM)",
+          "source_domain": "news.metal.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "67aa6047ff81eb9670df",
+          "query_id": "RARE_EARTH_MAGNET_SHORTAGE:lead:china_license",
+          "phase": "LEAD",
+          "signal": "EXPORT_RESTRICTION",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "China suspended six export measures until January 10, 2027.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://rareearthdispatch.com/miami-g20-china-rare-earth-magnet-export-licences.html",
+          "source_name": "China says it will work with US to extend trade truce as magnet buyers await written terms | Rare Earth Dispatch",
+          "source_domain": "rareearthdispatch.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "67aa6047ff81eb9670df",
+          "query_id": "RARE_EARTH_MAGNET_SHORTAGE:lead:china_license",
+          "phase": "LEAD",
+          "signal": "EXPORT_RESTRICTION",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "China will work with the United States to extend a trade truce as magnet buyers await written terms.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://rareearthdispatch.com/miami-g20-china-rare-earth-magnet-export-licences.html",
+          "source_name": "China says it will work with US to extend trade truce as magnet buyers await written terms | Rare Earth Dispatch",
+          "source_domain": "rareearthdispatch.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "6e4ca61883bfc119949e",
+          "query_id": "RARE_EARTH_MAGNET_SHORTAGE:lead:china_license",
+          "phase": "LEAD",
+          "signal": "EXPORT_RESTRICTION",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "China tightened dysprosium export curbs, causing two‑year shipments to drop 60%.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Export curbs",
+          "source_url": "https://eastasiabrief.com/semiconductors/china-dysprosium-export-curbs-tighten-two-year-shipments-drop-2443",
+          "source_name": "China dysprosium export curbs tighten as two-year shipments drop 60%",
+          "source_domain": "eastasiabrief.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "6e4ca61883bfc119949e",
+          "query_id": "RARE_EARTH_MAGNET_SHORTAGE:lead:china_license",
+          "phase": "LEAD",
+          "signal": "EXPORT_RESTRICTION",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Dual‑use reviews under code 1C905 curb thermal magnet feedstock for foreign automakers.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Export curbs",
+          "source_url": "https://eastasiabrief.com/semiconductors/china-dysprosium-export-curbs-tighten-two-year-shipments-drop-2443",
+          "source_name": "China dysprosium export curbs tighten as two-year shipments drop 60%",
+          "source_domain": "eastasiabrief.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "169d2b1acf1024248c03",
+          "query_id": "RARE_EARTH_MAGNET_SHORTAGE:lead:china_license",
+          "phase": "LEAD",
+          "signal": "EXPORT_RESTRICTION",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "China halted dysprosium oxide exports to the United States but continued supplying South Korea.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Export curbs",
+          "source_url": "https://www.digitaltoday.co.kr/en/view/141441/china-rare-earth-controls-dysprosium-us-cut-off-south-korea-continues",
+          "source_name": "China cuts off dysprosium exports to U.S., continues supplies to South Korea",
+          "source_domain": "digitaltoday.co.kr",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000151,
+      "usage": {
+        "prompt_tokens": 1991,
+        "completion_tokens": 1300,
+        "total_tokens": 3291,
+        "cost": 0.00015111,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00015111,
+          "upstream_inference_prompt_cost": 0.00003411,
+          "upstream_inference_completions_cost": 0.000117
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 726,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "RARE_EARTH_MAGNET_SHORTAGE:lead:china_license",
+          "phase": "LEAD",
+          "signal": "EXPORT_RESTRICTION",
+          "q": "China rare earth export license dysprosium terbium NdFeB magnet restrictions Japan US",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:16.117Z",
+          "finished_at": "2026-12-19T17:01:16.382Z"
+        },
+        {
+          "query_id": "RARE_EARTH_MAGNET_SHORTAGE:lead:magnet_supply",
+          "phase": "LEAD",
+          "signal": "MAGNET_SUPPLY",
+          "q": "permanent magnet shortage lead time NdFeB defense drone robot motor supplier",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:16.382Z",
+          "finished_at": "2026-12-19T17:01:16.688Z"
+        },
+        {
+          "query_id": "RARE_EARTH_MAGNET_SHORTAGE:lead:greenland_tanbreez",
+          "phase": "LEAD",
+          "signal": "GREENLAND_STRATEGIC_MINERALS",
+          "q": "Greenland Tanbreez Critical Metals CRML rare earth US Denmark strategic minerals investment",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:16.688Z",
+          "finished_at": "2026-12-19T17:01:17.228Z"
+        },
+        {
+          "query_id": "RARE_EARTH_MAGNET_SHORTAGE:confirm:ree_trade",
+          "phase": "CONFIRM",
+          "signal": "RARE_EARTH_TRADE",
+          "q": "China dysprosium terbium magnet exports customs Japan United States rare earth volumes",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:17.228Z",
+          "finished_at": "2026-12-19T17:01:17.308Z"
+        },
+        {
+          "query_id": "RARE_EARTH_MAGNET_SHORTAGE:confirm:greenland_funding",
+          "phase": "CONFIRM",
+          "signal": "GREENLAND_PROJECT_FINANCING",
+          "q": "Greenland rare earth mining financing offtake US EU Tanbreez Critical Metals project funding",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:17.308Z",
+          "finished_at": "2026-12-19T17:01:17.389Z"
+        }
+      ]
+    },
+    "BEHIND_METER_AI_POWER": {
+      "id": "BEHIND_METER_AI_POWER",
+      "label": "Behind-the-meter AI power",
+      "tier": "B",
+      "summary": "The evidence shows a rapid increase in data‑center‑specific onsite gas generation and dedicated pipelines, indicating that many AI data‑center campuses are bypassing the traditional utility grid by building their own power plants or securing dedicated gas supply lines. One data‑center project (Project Camellia) is noted as not having regular onsite generation, which contradicts the trend.",
+      "evidence": [
+        {
+          "candidate_id": "fad66d526586e49a8eba",
+          "query_id": "BEHIND_METER_AI_POWER:lead:onsite_permit",
+          "phase": "LEAD",
+          "signal": "ONSITE_POWER_PERMIT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "130 new gas‑fired plants have been proposed for data centers, up 76% since April 2026.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Proposed gas plants for data centers are increasing, indicating more onsite generation.",
+          "source_url": "https://environmentalintegrity.org/news/ai-boom-drives-76-increase-in-proposed-gas-power-plants-for-data-centers-since-april",
+          "source_name": "AI Boom Drives 76% Increase in Proposed Gas Power Plants for Data Centers Since April | Environmental Integrity",
+          "source_domain": "environmentalintegrity.org",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "60d785895fd5b14477a3",
+          "query_id": "BEHIND_METER_AI_POWER:lead:onsite_permit",
+          "phase": "LEAD",
+          "signal": "ONSITE_POWER_PERMIT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "The 130 proposed gas plants add up to 191 GW of generating capacity, with 53 proposals located in Texas.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "High capacity and concentration in Texas show a trend toward onsite generation.",
+          "source_url": "https://mgrid.org/2026/12/18/data-center-gas-plant-proposals-reach-130-and-191-gw-up-76-since-april-with-53-in-texas/",
+          "source_name": "Data Center Gas Plant Proposals Reach 130 and 191 GW, Up 76% Since April, With 53 in Texas",
+          "source_domain": "mgrid.org",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000154,
+      "usage": {
+        "prompt_tokens": 2576,
+        "completion_tokens": 1300,
+        "total_tokens": 3876,
+        "cost": 0.000154292,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000154292,
+          "upstream_inference_prompt_cost": 0.000043792,
+          "upstream_inference_completions_cost": 0.0001105
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1031,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 7,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "BEHIND_METER_AI_POWER:lead:onsite_permit",
+          "phase": "LEAD",
+          "signal": "ONSITE_POWER_PERMIT",
+          "q": "data center onsite power microgrid gas turbine fuel cell permit behind the meter",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 1,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:22.081Z",
+          "finished_at": "2026-12-19T17:01:22.343Z"
+        },
+        {
+          "query_id": "BEHIND_METER_AI_POWER:lead:turbine_reservation",
+          "phase": "LEAD",
+          "signal": "ONSITE_EQUIPMENT_ORDER",
+          "q": "data center gas turbine reservation generator order microgrid Bloom GE Vernova Caterpillar",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:22.343Z",
+          "finished_at": "2026-12-19T17:01:22.586Z"
+        },
+        {
+          "query_id": "BEHIND_METER_AI_POWER:confirm:microgrid_award",
+          "phase": "CONFIRM",
+          "signal": "MICROGRID_DEPLOYMENT",
+          "q": "data center microgrid contract onsite generation commissioning megawatt",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:22.586Z",
+          "finished_at": "2026-12-19T17:01:22.666Z"
+        }
+      ]
+    },
+    "CRUDE_TANKER_DISLOCATION": {
+      "id": "CRUDE_TANKER_DISLOCATION",
+      "label": "Crude tanker dislocation",
+      "tier": "A",
+      "summary": "The candidate set contains multiple reports of Iranian attacks on oil tankers in the Gulf and surrounding regions, indicating a significant dislocation of crude tanker traffic. The evidence does not directly address VLCC/Suezmax ton‑mile demand or fleet utilization, but it confirms the occurrence of tanker strikes that could influence crude sourcing patterns.",
+      "evidence": [
+        {
+          "candidate_id": "796d453f8a8338ef7b48",
+          "query_id": "CRUDE_TANKER_DISLOCATION:lead:sts",
+          "phase": "LEAD",
+          "signal": "STS_ACTIVITY",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Iran hit record eight oil tankers in the Strait of Hormuz as part of a new phase of management",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVHZ6M3NveUlTVm5vVVZMc1JqLS1ZdTdLVzNyeVRDOUpDLXlGWWsxNFdFWjcwQmF1NFU1dDc4OUFaRjVDYnVFRWthUmJWbXgtMU1zNHNUYVV3YURCLU1ORXdNSUJXZEZXek9yLUthRkloejF4eVgwRDljelVKdURGTlF6dnJERVZHZ1QyaXl1MEFWTU1tOWFnMGZPVjBmM3ExTzlXZWJZMW5fRXdDcncwYndSeFJ4Tml2XzFUTmpFd3NNN2JTemZDZzM2cTFESXkx?oc=5",
+          "source_name": "New York Post",
+          "source_domain": "nypost.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "google_news",
+          "published_at": "Thu, 17 Dec 2026 20:14:00 GMT",
+          "retrieved_at": "2026-12-19T17:01:10.300Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "8136c297e6fd4d74c593",
+          "query_id": "CRUDE_TANKER_DISLOCATION:lead:sts",
+          "phase": "LEAD",
+          "signal": "STS_ACTIVITY",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Iran hit at least eight oil tankers across the Middle East in 24 hours, the biggest daily toll since the war began",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9CSmdRLVBFNjNRMjVHb1Jaal85bEpvbThNZDgyYzZfdnUtLTkyWXkzV3pjWHU2blNITmNKTHdGUUp1UG1WUm1LUmtTWHA1alRUN3QwRk9yZ0xieEg4Q2YwdFlxNHdKOHprQkNuQUtB?oc=5",
+          "source_name": "Marine Insight",
+          "source_domain": "marineinsight.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "google_news",
+          "published_at": "Fri, 18 Dec 2026 11:39:47 GMT",
+          "retrieved_at": "2026-12-19T17:01:10.300Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000201,
+      "usage": {
+        "prompt_tokens": 4736,
+        "completion_tokens": 1300,
+        "total_tokens": 6036,
+        "cost": 0.00020052,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00020052,
+          "upstream_inference_prompt_cost": 0.00008352,
+          "upstream_inference_completions_cost": 0.000117
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1042,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 8,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "CRUDE_TANKER_DISLOCATION:lead:vlcc_route",
+          "phase": "LEAD",
+          "signal": "CRUDE_ROUTE_SHIFT",
+          "q": "VLCC fixture West Africa Brazil Guyana US Gulf Asia Cape route STS Oman",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:09.744Z",
+          "finished_at": "2026-12-19T17:01:10.038Z"
+        },
+        {
+          "query_id": "CRUDE_TANKER_DISLOCATION:lead:sts",
+          "phase": "LEAD",
+          "signal": "STS_ACTIVITY",
+          "q": "ship to ship crude transfer Oman Fujairah Saudi Aramco China Hormuz",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 5
+            },
+            "google_news": {
+              "ok": true,
+              "count": 8,
+              "cached": false,
+              "ttl_hours": 5
+            }
+          },
+          "started_at": "2026-12-19T17:01:10.038Z",
+          "finished_at": "2026-12-19T17:01:10.380Z"
+        }
+      ]
+    },
+    "COUNTER_UAS_COST_CURVE": {
+      "id": "COUNTER_UAS_COST_CURVE",
+      "label": "Counter-UAS cost curve",
+      "tier": "B",
+      "summary": "Laser counter-UAS cost per kill is a few dollars, far lower than missile intercept cost of $125,000–$4.6 million, indicating a shift toward cheaper solutions.",
+      "evidence": [
+        {
+          "candidate_id": "54bbcaa987479130d004",
+          "query_id": "COUNTER_UAS_COST_CURVE:lead:cuas_trial",
+          "phase": "LEAD",
+          "signal": "COUNTER_UAS_TRIAL",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Laser cost per drone kill is a few dollars, compared to missile intercept cost of $125,000 to $4.6 million.",
+          "direction": "DOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Laser cost per kill is a few dollars vs missile cost $125k–$4.6M",
+          "source_url": "https://clashreport.com/defense/articles/lasers-vs-drones-inside-the-pentagon-s-five-base-directed-energy-pilot-mvhob9wc1n",
+          "source_name": "Pentagon Directed-Energy Pilot: Laser vs. Missile Cost per Drone Kill · Clash Report",
+          "source_domain": "clashreport.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000122,
+      "usage": {
+        "prompt_tokens": 2160,
+        "completion_tokens": 1009,
+        "total_tokens": 3169,
+        "cost": 0.000122485,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000122485,
+          "upstream_inference_prompt_cost": 0.00003672,
+          "upstream_inference_completions_cost": 0.000085765
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 860,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "COUNTER_UAS_COST_CURVE:lead:cuas_trial",
+          "phase": "LEAD",
+          "signal": "COUNTER_UAS_TRIAL",
+          "q": "counter UAS test cheap interceptor electronic warfare laser gun cost per intercept trial",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:18.334Z",
+          "finished_at": "2026-12-19T17:01:18.823Z"
+        },
+        {
+          "query_id": "COUNTER_UAS_COST_CURVE:lead:cuas_rfq",
+          "phase": "LEAD",
+          "signal": "COUNTER_UAS_PROCUREMENT",
+          "q": "counter drone RFQ radar electronic warfare cheap interceptor procurement",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:18.823Z",
+          "finished_at": "2026-12-19T17:01:19.066Z"
+        },
+        {
+          "query_id": "COUNTER_UAS_COST_CURVE:confirm:cuas_award",
+          "phase": "CONFIRM",
+          "signal": "COUNTER_UAS_AWARD",
+          "q": "counter UAS contract award quantity cost per intercept Saab Kongsberg Leonardo RTX",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:19.066Z",
+          "finished_at": "2026-12-19T17:01:19.365Z"
+        }
+      ]
+    },
+    "AI_GHOST_DEMAND": {
+      "id": "AI_GHOST_DEMAND",
+      "label": "AI ghost demand",
+      "tier": "B",
+      "summary": "Material evidence supporting queue attrition and interconnection changes as of 2026-12-18",
+      "evidence": [
+        {
+          "candidate_id": "34ee517427e0bb82d929",
+          "query_id": "AI_GHOST_DEMAND:lead:queue_withdraw",
+          "phase": "LEAD",
+          "signal": "QUEUE_ATTRITION",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "ERCOT cleared 344 of 362 data center and crypto projects that were stuck in Governor Abbott’s four‑month grid freeze; two‑thirds of that queue still has no paying customer.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://gridpermit.backburnerlabs.net/blog/ercot-batch-zero-audit-texas-data-center-queue-abbott-pause",
+          "source_name": "Texas Audited Its Entire Data Center Queue. 95% of the Power Was Real. | GridPermit",
+          "source_domain": "gridpermit.backburnerlabs.net",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "db213039501a045cede2",
+          "query_id": "AI_GHOST_DEMAND:lead:queue_withdraw",
+          "phase": "LEAD",
+          "signal": "QUEUE_ATTRITION",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "PJM warned it could order data centers to disconnect during extreme demand as early as summer 2027 to help prevent rolling outages in parts of Maryland, Northern Virginia and Washington, D.C.; no cuts are scheduled.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://centralintelligence.co/datacenters/briefings/20261218",
+          "source_name": "Morning Briefing Friday, December 18, 2026 | Data Centers | Central Intelligence",
+          "source_domain": "centralintelligence.co",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "5b418517c46df72713e0",
+          "query_id": "AI_GHOST_DEMAND:lead:queue_withdraw",
+          "phase": "LEAD",
+          "signal": "QUEUE_ATTRITION",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Ofgem’s rule change effective 21 December 2026 reduces the security charge for a 26 MW data‑centre project from £740,000 to £23,000.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://powerintelligence.ai/briefings/cmp417-grid-security-and-cancellation-charges",
+          "source_name": "CMP417: data centre grid security and cancellation charges",
+          "source_domain": "powerintelligence.ai",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000146,
+      "usage": {
+        "prompt_tokens": 1706,
+        "completion_tokens": 1300,
+        "total_tokens": 3006,
+        "cost": 0.00014598,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00014598,
+          "upstream_inference_prompt_cost": 0.00002898,
+          "upstream_inference_completions_cost": 0.000117
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 992,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "AI_GHOST_DEMAND:lead:queue_withdraw",
+          "phase": "LEAD",
+          "signal": "QUEUE_ATTRITION",
+          "q": "data center interconnection request withdrawn duplicate utility deposit queue cancellation",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:21.118Z",
+          "finished_at": "2026-12-19T17:01:21.402Z"
+        },
+        {
+          "query_id": "AI_GHOST_DEMAND:lead:project_cancel",
+          "phase": "LEAD",
+          "signal": "PROJECT_ATTRITION",
+          "q": "AI data center project cancelled delayed tenant commitment financing power",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:21.402Z",
+          "finished_at": "2026-12-19T17:01:21.837Z"
+        },
+        {
+          "query_id": "AI_GHOST_DEMAND:confirm:real_commit",
+          "phase": "CONFIRM",
+          "signal": "REAL_VS_GHOST",
+          "q": "data center signed PPA construction start utility deposit tenant commitment",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:21.837Z",
+          "finished_at": "2026-12-19T17:01:22.081Z"
+        }
+      ]
+    },
+    "LNG_REROUTING": {
+      "id": "LNG_REROUTING",
+      "label": "LNG rerouting",
+      "tier": "B",
+      "summary": "No evidence supporting LNG rerouting from Gulf to Atlantic LNG was found in the provided candidates.",
+      "evidence": [],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000052,
+      "usage": {
+        "prompt_tokens": 1846,
+        "completion_tokens": 230,
+        "total_tokens": 2076,
+        "cost": 0.0000522,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0000522,
+          "upstream_inference_prompt_cost": 0.0000315,
+          "upstream_inference_completions_cost": 0.0000207
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 178,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 3,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "LNG_REROUTING:lead:lng_sts",
+          "phase": "LEAD",
+          "signal": "LNG_STS",
+          "q": "Qatar LNG ship to ship Oman Fujairah Hormuz transfer cargo diversion",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:11.882Z",
+          "finished_at": "2026-12-19T17:01:12.183Z"
+        },
+        {
+          "query_id": "LNG_REROUTING:lead:lng_route",
+          "phase": "LEAD",
+          "signal": "LNG_ROUTE_SHIFT",
+          "q": "LNG vessel Cape route Qatar UAE Atlantic Pacific rerouting",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:12.183Z",
+          "finished_at": "2026-12-19T17:01:12.671Z"
+        },
+        {
+          "query_id": "LNG_REROUTING:confirm:lng_price",
+          "phase": "CONFIRM",
+          "signal": "LNG_PRICE_FREIGHT",
+          "q": "JKM TTF LNG shipping rates spot charter vessel availability spread",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:12.671Z",
+          "finished_at": "2026-12-19T17:01:12.925Z"
+        },
+        {
+          "query_id": "LNG_REROUTING:confirm:eu_winter_storage",
+          "phase": "CONFIRM",
+          "signal": "EU_WINTER_STORAGE",
+          "q": "Europe gas storage winter cold LNG competition Asia TTF France Germany low inventories",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 3,
+              "cached": false,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:12.925Z",
+          "finished_at": "2026-12-19T17:01:13.245Z"
+        }
+      ]
+    },
+    "CHEAP_DRONE_SCALING": {
+      "id": "CHEAP_DRONE_SCALING",
+      "label": "Cheap-drone scaling",
+      "tier": "B",
+      "summary": "Evidence of procurement volume for Taiwan's drone tender",
+      "evidence": [
+        {
+          "candidate_id": "ddf1173ba207e3697fa5",
+          "query_id": "CHEAP_DRONE_SCALING:lead:drone_rfq",
+          "phase": "LEAD",
+          "signal": "DRONE_PROCUREMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Taiwan’s Ministry of National Defense opened a NT$32.19 billion (US$972.2 million) tender for 2,299 sets of military drones",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://dronexl.co/2026/12/15/taiwan-drone-tender-972-million-no-chinese-parts/",
+          "source_name": "Taiwan's $972M Drone Tender Bans Chinese Parts Down to the Brand Name",
+          "source_domain": "dronexl.co",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "ddf1173ba207e3697fa5",
+          "query_id": "CHEAP_DRONE_SCALING:lead:drone_rfq",
+          "phase": "LEAD",
+          "signal": "DRONE_PROCUREMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "No component in the drones may be made in China or carry a Chinese brand name",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://dronexl.co/2026/12/15/taiwan-drone-tender-972-million-no-chinese-parts/",
+          "source_name": "Taiwan's $972M Drone Tender Bans Chinese Parts Down to the Brand Name",
+          "source_domain": "dronexl.co",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "ddf1173ba207e3697fa5",
+          "query_id": "CHEAP_DRONE_SCALING:lead:drone_rfq",
+          "phase": "LEAD",
+          "signal": "DRONE_PROCUREMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "First bids are expected to open on January 15, 2027",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://dronexl.co/2026/12/15/taiwan-drone-tender-972-million-no-chinese-parts/",
+          "source_name": "Taiwan's $972M Drone Tender Bans Chinese Parts Down to the Brand Name",
+          "source_domain": "dronexl.co",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000114,
+      "usage": {
+        "prompt_tokens": 2431,
+        "completion_tokens": 800,
+        "total_tokens": 3231,
+        "cost": 0.00011403,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00011403,
+          "upstream_inference_prompt_cost": 0.00004203,
+          "upstream_inference_completions_cost": 0.000072
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 540,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 7,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "CHEAP_DRONE_SCALING:lead:drone_rfq",
+          "phase": "LEAD",
+          "signal": "DRONE_PROCUREMENT",
+          "q": "military drone tender tens thousands attritable autonomous drones procurement Taiwan US Europe",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:17.389Z",
+          "finished_at": "2026-12-19T17:01:17.751Z"
+        },
+        {
+          "query_id": "CHEAP_DRONE_SCALING:lead:drone_factory",
+          "phase": "LEAD",
+          "signal": "DRONE_CAPACITY",
+          "q": "drone factory capacity expansion hiring production line low cost military autonomous",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 1,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:17.751Z",
+          "finished_at": "2026-12-19T17:01:18.099Z"
+        },
+        {
+          "query_id": "CHEAP_DRONE_SCALING:confirm:drone_award",
+          "phase": "CONFIRM",
+          "signal": "DRONE_AWARD",
+          "q": "contract award thousands drones unit cost AeroVironment Kratos Red Cat",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:18.099Z",
+          "finished_at": "2026-12-19T17:01:18.334Z"
+        }
+      ]
+    },
+    "NUCLEAR_FUEL_SOVEREIGNTY": {
+      "id": "NUCLEAR_FUEL_SOVEREIGNTY",
+      "label": "Nuclear fuel sovereignty",
+      "tier": "C",
+      "summary": "Enrichment capacity in the United States is expanding, with multiple new cascades and agreements indicating that enrichment/fuel availability is becoming less of a binding constraint.",
+      "evidence": [
+        {
+          "candidate_id": "87a8a77abf9c373d86e5",
+          "query_id": "NUCLEAR_FUEL_SOVEREIGNTY:lead:haleu_tender",
+          "phase": "LEAD",
+          "signal": "ENRICHMENT_PROCUREMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Urenco USA added 350,000 SWU of enrichment capacity at its National Enrichment Facility in New Mexico in 2026.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Urenco USA announced the startup of the seventh cascade, adding 350,000 separative work units of capacity in 2026.",
+          "source_url": "https://www.urenco.com/news/usa/2026/urenco-usa-expands-us-uranium-enrichment-capacity-by-350000-swu-in-2026",
+          "source_name": "Urenco USA Adds 350,000 SWU of Capacity in 2026",
+          "source_domain": "urenco.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "275a692ed54c6e084548",
+          "query_id": "NUCLEAR_FUEL_SOVEREIGNTY:lead:haleu_tender",
+          "phase": "LEAD",
+          "signal": "ENRICHMENT_PROCUREMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Urenco USA added 2.1 million SWU of enrichment capacity at its New Mexico plant in 2026.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Urenco USA announced a 2.1 million SWU expansion at its New Mexico facility in 2026.",
+          "source_url": "https://energyreader.io/brief/21728",
+          "source_name": "Urenco USA adds 2.1 million SWU at New Mexico plant as Rosatom still supplies 26% of US utilities' enrichment — EnergyReader.io",
+          "source_domain": "energyreader.io",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "5a2483924f79c2d7bbcd",
+          "query_id": "NUCLEAR_FUEL_SOVEREIGNTY:lead:haleu_tender",
+          "phase": "LEAD",
+          "signal": "ENRICHMENT_PROCUREMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "General Matter announced the addition of a Paducah manufacturing hub to its Kentucky enrichment plans in 2026.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "General Matter announced a Paducah hub expansion in December 2026.",
+          "source_url": "https://market-wrap.com/uranium/2026-12-18/",
+          "source_name": "Uranium & Nuclear Energy Corner — Friday, December 18, 2026 · The Market Wrap",
+          "source_domain": "market-wrap.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "59b2dba4e8a8e3b97194",
+          "query_id": "NUCLEAR_FUEL_SOVEREIGNTY:lead:haleu_tender",
+          "phase": "LEAD",
+          "signal": "ENRICHMENT_PROCUREMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Oklo and Lightbridge extended their nuclear fuel supply and recycling MOU through 31 December 2029.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Oklo and Lightbridge extended their MOU in December 2026, widening fuel supply and recycling efforts.",
+          "source_url": "http://energyreader.io/brief/21736",
+          "source_name": "Oklo and Lightbridge extend nuclear fuel supply and recycling MOU through 31 December 2029 — EnergyReader.io",
+          "source_domain": "energyreader.io",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000145,
+      "usage": {
+        "prompt_tokens": 2112,
+        "completion_tokens": 1280,
+        "total_tokens": 3392,
+        "cost": 0.000144704,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000144704,
+          "upstream_inference_prompt_cost": 0.000035904,
+          "upstream_inference_completions_cost": 0.0001088
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 866,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "NUCLEAR_FUEL_SOVEREIGNTY:lead:haleu_tender",
+          "phase": "LEAD",
+          "signal": "ENRICHMENT_PROCUREMENT",
+          "q": "DOE HALEU LEU enrichment solicitation centrifuge capacity uranium contract",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 22
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 22
+            }
+          },
+          "started_at": "2026-12-19T17:01:26.700Z",
+          "finished_at": "2026-12-19T17:01:26.780Z"
+        },
+        {
+          "query_id": "NUCLEAR_FUEL_SOVEREIGNTY:lead:uranium_restrict",
+          "phase": "LEAD",
+          "signal": "URANIUM_SUPPLY_POLICY",
+          "q": "Russian uranium restriction enriched uranium import waiver United States Europe",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 22
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 22
+            }
+          },
+          "started_at": "2026-12-19T17:01:26.780Z",
+          "finished_at": "2026-12-19T17:01:26.861Z"
+        },
+        {
+          "query_id": "NUCLEAR_FUEL_SOVEREIGNTY:confirm:enrich_award",
+          "phase": "CONFIRM",
+          "signal": "ENRICHMENT_CAPACITY",
+          "q": "Centrus enrichment contract HALEU production award DOE capacity",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:26.861Z",
+          "finished_at": "2026-12-19T17:01:27.087Z"
+        }
+      ]
+    },
+    "OT_CYBER_SHOCK": {
+      "id": "OT_CYBER_SHOCK",
+      "label": "Cyber to physical infrastructure",
+      "tier": "B",
+      "summary": "One confirmed physical consequence: gas stations shut due to Orlen cyberattack.",
+      "evidence": [
+        {
+          "candidate_id": "a0ba37c13795810c82e9",
+          "query_id": "OT_CYBER_SHOCK:lead:ics_advisory",
+          "phase": "LEAD",
+          "signal": "OT_VULNERABILITY",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "The cyberattack on Orlen halted gas trading, disrupted card payments, and shut gas stations in Lithuania and Slovakia.",
+          "direction": "DOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Cyberattack on Orlen disrupted digital services required for gas trading and station operations, leading to physical shutdown of gas stations in Lithuania and Slovakia.",
+          "source_url": "https://thebostonreport.com/2026/12/18/orlen-cyberattack-gas-trading-stations/",
+          "source_name": "Cyberattack Hits Poland’s Orlen, Halting Gas Trading and Shutting Stations Abroad - The Boston Report",
+          "source_domain": "thebostonreport.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000106,
+      "usage": {
+        "prompt_tokens": 2066,
+        "completion_tokens": 835,
+        "total_tokens": 2901,
+        "cost": 0.000106097,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000106097,
+          "upstream_inference_prompt_cost": 0.000035122,
+          "upstream_inference_completions_cost": 0.000070975
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 701,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "OT_CYBER_SHOCK:lead:ics_advisory",
+          "phase": "LEAD",
+          "signal": "OT_VULNERABILITY",
+          "q": "CISA ICS advisory energy utility refinery pipeline PLC vulnerability active exploitation",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:26.108Z",
+          "finished_at": "2026-12-19T17:01:26.370Z"
+        },
+        {
+          "query_id": "OT_CYBER_SHOCK:lead:intrusion",
+          "phase": "LEAD",
+          "signal": "OT_INTRUSION",
+          "q": "utility refinery pipeline cyber intrusion operational technology disruption",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:26.370Z",
+          "finished_at": "2026-12-19T17:01:26.620Z"
+        },
+        {
+          "query_id": "OT_CYBER_SHOCK:confirm:physical_impact",
+          "phase": "CONFIRM",
+          "signal": "CYBER_PHYSICAL_IMPACT",
+          "q": "cyber attack power outage refinery shutdown pipeline disruption operational technology",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:26.620Z",
+          "finished_at": "2026-12-19T17:01:26.700Z"
+        }
+      ]
+    },
+    "UNDERWATER_SECURITY": {
+      "id": "UNDERWATER_SECURITY",
+      "label": "Mine / underwater security",
+      "tier": "B",
+      "summary": "Multiple reports from Iranian IRGC and Navy indicate that several oil tankers struck mines in the Strait of Hormuz on 18 Dec 2026, raising concerns about maritime security.",
+      "evidence": [
+        {
+          "candidate_id": "72215492dbc78128dc57",
+          "query_id": "UNDERWATER_SECURITY:lead:mine_incident",
+          "phase": "LEAD",
+          "signal": "MINE_RISK",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Four oil tankers struck naval mines and caught fire in the Strait of Hormuz on Thursday, 18 Dec 2026, according to the Iranian IRGC.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Iranian IRGC reports of mines in Strait of Hormuz.",
+          "source_url": "https://nordictimes.com/world/iran-four-oil-tankers-hit-mines-in-the-strait-of-hormuz/",
+          "source_name": "Iran: Four oil tankers hit mines in the Strait of Hormuz",
+          "source_domain": "nordictimes.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "35dbeb19822f133111fc",
+          "query_id": "UNDERWATER_SECURITY:lead:mine_incident",
+          "phase": "LEAD",
+          "signal": "MINE_RISK",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Fourth tanker hit a mine in Strait of Hormuz today, as claimed by IRGC.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "IRGC statement about mine hit.",
+          "source_url": "https://farscadan.com/en/haber/2026-12-18-hurmuz-dorduncu-tanker-mayin-gaz-soku/",
+          "source_name": "Hormuz: 4th tanker hit mine, IRGC claims — Farsçadan",
+          "source_domain": "farscadan.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "2f18e0b11ea5a00f333d",
+          "query_id": "UNDERWATER_SECURITY:lead:mine_incident",
+          "phase": "LEAD",
+          "signal": "MINE_RISK",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Two tankers hit mines in eastern Hormuz tonight, according to Iranian Navy.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Iranian Navy report of mines.",
+          "source_url": "https://english.almayadeen.net/news/politics/iranian-navy-two-tankers-hit-mines-in-eastern-hormuz-tonight",
+          "source_name": "https://english.almayadeen.net/news/politics/iranian-navy-two-tankers-hit-mines-in-eastern-hormuz-tonight",
+          "source_domain": "english.almayadeen.net",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "98e1d4aa867e9f23ce8a",
+          "query_id": "UNDERWATER_SECURITY:lead:mine_incident",
+          "phase": "LEAD",
+          "signal": "MINE_RISK",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Iran’s Revolutionary Guards Navy said four oil tankers exploded and caught fire after striking naval mines in the Strait of Hormuz.",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "IRGC statement of mine incidents.",
+          "source_url": "https://biztechindia.com/2026/12/17/the-irgc-says-two-tankers-hit-mines-in-hormuz-centcom-says-the-transit-lanes-remain-clear/",
+          "source_name": "The IRGC says two tankers hit mines in Hormuz. CENTCOM says the transit lanes were cleared and remain clear. Neither claim has been settled. - biztechindia.com",
+          "source_domain": "biztechindia.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000149,
+      "usage": {
+        "prompt_tokens": 2245,
+        "completion_tokens": 1300,
+        "total_tokens": 3545,
+        "cost": 0.000148665,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000148665,
+          "upstream_inference_prompt_cost": 0.000038165,
+          "upstream_inference_completions_cost": 0.0001105
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 895,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "UNDERWATER_SECURITY:lead:mine_incident",
+          "phase": "LEAD",
+          "signal": "MINE_RISK",
+          "q": "naval mine incident Hormuz Black Sea Baltic shipping lane mine warning",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:19.365Z",
+          "finished_at": "2026-12-19T17:01:19.636Z"
+        },
+        {
+          "query_id": "UNDERWATER_SECURITY:lead:subsea_incident",
+          "phase": "LEAD",
+          "signal": "SUBSEA_RISK",
+          "q": "submarine cable pipeline sabotage Baltic North Sea underwater infrastructure incident",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:19.636Z",
+          "finished_at": "2026-12-19T17:01:20.095Z"
+        },
+        {
+          "query_id": "UNDERWATER_SECURITY:confirm:mcm_award",
+          "phase": "CONFIRM",
+          "signal": "UNDERWATER_PROCUREMENT",
+          "q": "mine countermeasure UUV USV sonar contract award navy Fincantieri Kongsberg Saab Thales",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:20.095Z",
+          "finished_at": "2026-12-19T17:01:20.175Z"
+        }
+      ]
+    },
+    "STRATEGIC_ALUMINIUM": {
+      "id": "STRATEGIC_ALUMINIUM",
+      "label": "Strategic aluminium",
+      "tier": "B",
+      "summary": "The Reuters commentary confirms that U.S. military demand for high‑purity aluminium (HPA) is a disproportionately large share of domestic HPA consumption, yet domestic production is limited to a single producer, forcing the Pentagon to rely heavily on imports.",
+      "evidence": [
+        {
+          "candidate_id": "0cc697abe50a3208b7da",
+          "query_id": "STRATEGIC_ALUMINIUM:lead:hpa_stock",
+          "phase": "LEAD",
+          "signal": "HPA_STOCKPILE",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "The U.S. defense sector accounts for only around 5% of domestic aluminium demand, but its share is significantly higher when it comes to high‑purity aluminium (HPA).",
+          "direction": "UNKNOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Shows that military demand represents a larger proportion of HPA demand than of total aluminium demand, indicating a potential collision between military needs and limited HPA supply.",
+          "source_url": "https://www.reuters.com/commentary/reuters-open-interest/us-needs-more-aluminium-it-needs-it-now-2026-08-27",
+          "source_name": "The US needs more aluminium — and it needs it now | Reuters",
+          "source_domain": "reuters.com",
+          "source_grade": 0.92,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000149,
+      "usage": {
+        "prompt_tokens": 2236,
+        "completion_tokens": 1300,
+        "total_tokens": 3536,
+        "cost": 0.000148512,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000148512,
+          "upstream_inference_prompt_cost": 0.000038012,
+          "upstream_inference_completions_cost": 0.0001105
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1031,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "STRATEGIC_ALUMINIUM:lead:hpa_stock",
+          "phase": "LEAD",
+          "signal": "HPA_STOCKPILE",
+          "q": "high purity aluminium defense stockpile shortage Pentagon HPA United States",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:15.349Z",
+          "finished_at": "2026-12-19T17:01:15.764Z"
+        },
+        {
+          "query_id": "STRATEGIC_ALUMINIUM:lead:smelter",
+          "phase": "LEAD",
+          "signal": "SMELTER_CAPACITY",
+          "q": "aluminium smelter outage capacity high purity military Century Aluminum Emirates",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:15.764Z",
+          "finished_at": "2026-12-19T17:01:16.037Z"
+        },
+        {
+          "query_id": "STRATEGIC_ALUMINIUM:confirm:al_premium",
+          "phase": "CONFIRM",
+          "signal": "ALUMINIUM_PREMIUM",
+          "q": "US Midwest aluminium premium high purity aluminium price defense demand",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:16.037Z",
+          "finished_at": "2026-12-19T17:01:16.117Z"
+        }
+      ]
+    },
+    "ATLANTIC_BARREL_PREMIUM": {
+      "id": "ATLANTIC_BARREL_PREMIUM",
+      "label": "Atlantic barrels replace Gulf supply",
+      "tier": "B",
+      "summary": "The evidence indicates a mixed pattern: Atlantic Basin barrels from Argentina are being used to absorb surplus, while Angola’s output below 1 million bpd suggests African supply, but Gulf flows remain record high.",
+      "evidence": [
+        {
+          "candidate_id": "2053b394bfdc215f5fa6",
+          "query_id": "ATLANTIC_BARREL_PREMIUM:lead:origin_shift",
+          "phase": "LEAD",
+          "signal": "IMPORT_ORIGIN_SHIFT",
+          "family": "PHYSICAL",
+          "fact_type": "INFERENCE",
+          "claim": "Atlantic Basin barrels from Argentina are being used to absorb surplus crude, indicating a shift from Gulf supply.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://www.kpler.com/ja-jp/blog/a-smaller-surplus-meets-the-restocking-cycle-around-1-mbd-of-2027-length-could-be-absorbed",
+          "source_name": "A smaller surplus meets the restocking cycle A smaller surplus meets the restocking cycle: around 1 mbd of 2027 length could be absorbed | Kpler -",
+          "source_domain": "kpler.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": false
+        },
+        {
+          "candidate_id": "1b77f5642f9f7860a1b1",
+          "query_id": "ATLANTIC_BARREL_PREMIUM:lead:origin_shift",
+          "phase": "LEAD",
+          "signal": "IMPORT_ORIGIN_SHIFT",
+          "family": "PHYSICAL",
+          "fact_type": "INFERENCE",
+          "claim": "Angola’s crude output fell below 1 million barrels per day in November, indicating potential African supply for buyers.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "http://www.bloomberg.com/news/articles/2026-12-18/angolan-oil-output-slips-under-million-barrel-target-in-november",
+          "source_name": "Angolan Oil Output Slips Under Million-Barrel Target in November - Bloomberg",
+          "source_domain": "bloomberg.com",
+          "source_grade": 0.92,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": false
+        },
+        {
+          "candidate_id": "5d751d7ad4f5b3a4d243",
+          "query_id": "ATLANTIC_BARREL_PREMIUM:lead:origin_shift",
+          "phase": "LEAD",
+          "signal": "IMPORT_ORIGIN_SHIFT",
+          "family": "PHYSICAL",
+          "fact_type": "INFERENCE",
+          "claim": "Angola’s November crude output fell 5.4% to 978,645 bpd, below the government’s 1 million bpd target, supporting African supply.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://energyreader.io/brief/21840",
+          "source_name": "Angola's November crude output falls 5.4% to 978,645 bpd, below the government's 1 million bpd budget assumption — EnergyReader.io",
+          "source_domain": "energyreader.io",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": false
+        },
+        {
+          "candidate_id": "c5f4604c161e423862cf",
+          "query_id": "ATLANTIC_BARREL_PREMIUM:lead:origin_shift",
+          "phase": "LEAD",
+          "signal": "IMPORT_ORIGIN_SHIFT",
+          "family": "PHYSICAL",
+          "fact_type": "INFERENCE",
+          "claim": "Global oil imports surged to a record last month as flows from the Middle East (Gulf) remained high, suggesting Gulf supply still significant.",
+          "direction": "DOWN",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "",
+          "source_url": "https://www.rigzone.com/news/global_oil_imports_at_record_high_on_gulf_flows-18-dec-2026-185346-article",
+          "source_name": "https://www.rigzone.com/news/global_oil_imports_at_record_high_on_gulf_flows-18-dec-2026-185346-article",
+          "source_domain": "rigzone.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": false
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000136,
+      "usage": {
+        "prompt_tokens": 2034,
+        "completion_tokens": 1127,
+        "total_tokens": 3161,
+        "cost": 0.000136314,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000136314,
+          "upstream_inference_prompt_cost": 0.000034884,
+          "upstream_inference_completions_cost": 0.00010143
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 742,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "ATLANTIC_BARREL_PREMIUM:lead:origin_shift",
+          "phase": "LEAD",
+          "signal": "IMPORT_ORIGIN_SHIFT",
+          "q": "Japan Korea crude imports United States Brazil Guyana Angola Gabon replace Middle East barrels",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": false,
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:10.380Z",
+          "finished_at": "2026-12-19T17:01:10.704Z"
+        },
+        {
+          "query_id": "ATLANTIC_BARREL_PREMIUM:lead:diffs",
+          "phase": "LEAD",
+          "signal": "ATLANTIC_DIFFERENTIALS",
+          "q": "West Africa crude differential Angola Gabon Brazil Guyana premium Brent Asia Europe",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:10.704Z",
+          "finished_at": "2026-12-19T17:01:11.240Z"
+        }
+      ]
+    },
+    "MILITARY_ENERGY_AUTONOMY": {
+      "id": "MILITARY_ENERGY_AUTONOMY",
+      "label": "Military energy autonomy",
+      "tier": "C",
+      "summary": "Eielson Air Force Base is pursuing a microreactor to provide autonomous power, indicating progress toward military energy autonomy.",
+      "evidence": [
+        {
+          "candidate_id": "d252715aac9ade38df8e",
+          "query_id": "MILITARY_ENERGY_AUTONOMY:lead:base_microgrid",
+          "phase": "LEAD",
+          "signal": "BASE_RESILIENCE_PROCUREMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Eielson Air Force Base is pursuing a microreactor to provide autonomous power.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Army Corps seeks builder to connect Eielson's proposed microreactor to base utilities.",
+          "source_url": "https://tgos.io/news/2026/12/19/army-corps-seeks-builder-to-connect-eielsons-proposed-microreactor/",
+          "source_name": "Army Corps seeks builder to connect Eielson's proposed microreactor to base utilities · TGOs",
+          "source_domain": "tgos.io",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000076,
+      "usage": {
+        "prompt_tokens": 2336,
+        "completion_tokens": 424,
+        "total_tokens": 2760,
+        "cost": 0.000075752,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000075752,
+          "upstream_inference_prompt_cost": 0.000039712,
+          "upstream_inference_completions_cost": 0.00003604
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 299,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "MILITARY_ENERGY_AUTONOMY:lead:base_microgrid",
+          "phase": "LEAD",
+          "signal": "BASE_RESILIENCE_PROCUREMENT",
+          "q": "DoD military base microgrid microreactor resilient power solicitation",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 22
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 22
+            }
+          },
+          "started_at": "2026-12-19T17:01:27.087Z",
+          "finished_at": "2026-12-19T17:01:27.167Z"
+        },
+        {
+          "query_id": "MILITARY_ENERGY_AUTONOMY:lead:microreactor_test",
+          "phase": "LEAD",
+          "signal": "MICROREACTOR_MILESTONE",
+          "q": "Army microreactor test deployment Janus Pele BWXT nuclear base power",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 22
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 22
+            }
+          },
+          "started_at": "2026-12-19T17:01:27.167Z",
+          "finished_at": "2026-12-19T17:01:27.247Z"
+        },
+        {
+          "query_id": "MILITARY_ENERGY_AUTONOMY:confirm:base_award",
+          "phase": "CONFIRM",
+          "signal": "MILITARY_POWER_AWARD",
+          "q": "military microreactor contract award base microgrid deployment BWXT",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:27.247Z",
+          "finished_at": "2026-12-19T17:01:27.327Z"
+        }
+      ]
+    },
+    "ROBOTICS_ACTUATOR_SCALE": {
+      "id": "ROBOTICS_ACTUATOR_SCALE",
+      "label": "Robotics actuator scale",
+      "tier": "C",
+      "summary": "Evidence of component‑scale demand for robotics actuators is limited to two sources: a report on EYOU’s near‑million joint module shipments to major OEMs and a commentary on parts suppliers booking orders and reporting revenue, including Japanese reducer houses. No evidence of paid orders, deliveries, repeat demand or measurable industrial utilization is found for RomoDynamics product launches.",
+      "evidence": [
+        {
+          "candidate_id": "2ce733587e2a6b37f718",
+          "query_id": "ROBOTICS_ACTUATOR_SCALE:lead:supplier_order",
+          "phase": "LEAD",
+          "signal": "ROBOT_COMPONENT_ORDER",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "EYOU is shipping near 1 million joint modules to major OEMs such as Samsung, LG and Hyundai, indicating component‑scale demand.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "The Shanghai Robot Report states that EYOU has 500 customers worldwide and is nearing 1 million joint module shipments, implying paid orders and industrial utilization.",
+          "source_url": "https://www.newstopkorea.com/en-us/articles/49643",
+          "source_name": "[Shanghai Robot Report] China's EYOU, With Samsung, LG and Hyundai as Customers, Nears 1 Million Joint Module Shipments",
+          "source_domain": "newstopkorea.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000149,
+      "usage": {
+        "prompt_tokens": 2266,
+        "completion_tokens": 1300,
+        "total_tokens": 3566,
+        "cost": 0.000149022,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000149022,
+          "upstream_inference_prompt_cost": 0.000038522,
+          "upstream_inference_completions_cost": 0.0001105
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1031,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "ROBOTICS_ACTUATOR_SCALE:lead:supplier_order",
+          "phase": "LEAD",
+          "signal": "ROBOT_COMPONENT_ORDER",
+          "q": "humanoid robot actuator harmonic reducer servo ball screw supplier order factory qualification",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 22
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 22
+            }
+          },
+          "started_at": "2026-12-19T17:01:22.666Z",
+          "finished_at": "2026-12-19T17:01:22.746Z"
+        },
+        {
+          "query_id": "ROBOTICS_ACTUATOR_SCALE:lead:robot_repeat",
+          "phase": "LEAD",
+          "signal": "REPEAT_ROBOT_ORDER",
+          "q": "industrial humanoid repeat order paid deployment utilization hours factory ROI",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 22
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 22
+            }
+          },
+          "started_at": "2026-12-19T17:01:22.746Z",
+          "finished_at": "2026-12-19T17:01:22.826Z"
+        },
+        {
+          "query_id": "ROBOTICS_ACTUATOR_SCALE:confirm:component_capacity",
+          "phase": "CONFIRM",
+          "signal": "ACTUATOR_CAPACITY",
+          "q": "Harmonic Drive Nabtesco Schaeffler robot reducer capacity expansion backlog",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 11
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 11
+            }
+          },
+          "started_at": "2026-12-19T17:01:22.826Z",
+          "finished_at": "2026-12-19T17:01:22.906Z"
+        }
+      ]
+    },
+    "ROBOTICS_DECOUPLING": {
+      "id": "ROBOTICS_DECOUPLING",
+      "label": "Robotics decoupling",
+      "tier": "B",
+      "summary": "China’s recent export controls on advanced robotics and related components are creating opportunities for Western robotics supply chains, as evidenced by the announcement of new restrictions on legged robots and the resulting cost surge for Chinese actuator controls, which is likely to accelerate U.S. onshoring efforts.",
+      "evidence": [
+        {
+          "candidate_id": "4e5d353618a9e5bb32ee",
+          "query_id": "ROBOTICS_DECOUPLING:lead:robot_tariff",
+          "phase": "LEAD",
+          "signal": "ROBOTICS_TRADE_BARRIER",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "China announced export controls on certain legged robots, components, software, and technology effective December 29, 2026.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "4e5d353618a9e5bb32ee",
+          "source_url": "https://roboticsandautomationnews.com/2026/12/17/china-to-impose-export-controls-on-certain-legged-robot-items/108840/",
+          "source_name": "China to impose export controls on certain legged robot items",
+          "source_domain": "roboticsandautomationnews.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "999b5266beec7ab81734",
+          "query_id": "ROBOTICS_DECOUPLING:lead:robot_tariff",
+          "phase": "LEAD",
+          "signal": "ROBOTICS_TRADE_BARRIER",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "China announced export controls on certain legged robots, components, software, and technology effective December 29, 2026.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "999b5266beec7ab81734",
+          "source_url": "https://www.insideglobaltech.com/2026/12/16/china-announces-new-export-controls-on-certain-legged-robots-components-software-and-technology",
+          "source_name": "China Announces New Export Controls on Certain Legged Robots, Components, Software, and Technology | Inside Global Tech",
+          "source_domain": "insideglobaltech.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000151,
+      "usage": {
+        "prompt_tokens": 2375,
+        "completion_tokens": 1300,
+        "total_tokens": 3675,
+        "cost": 0.000150875,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000150875,
+          "upstream_inference_prompt_cost": 0.000040375,
+          "upstream_inference_completions_cost": 0.0001105
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1031,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 7,
+      "official_candidate_count": 1,
+      "query_trace": [
+        {
+          "query_id": "ROBOTICS_DECOUPLING:lead:robot_tariff",
+          "phase": "LEAD",
+          "signal": "ROBOTICS_TRADE_BARRIER",
+          "q": "US tariff Chinese robots humanoid drones components national security procurement restriction",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:22.906Z",
+          "finished_at": "2026-12-19T17:01:23.271Z"
+        },
+        {
+          "query_id": "ROBOTICS_DECOUPLING:lead:local_content",
+          "phase": "LEAD",
+          "signal": "LOCAL_CONTENT",
+          "q": "robotics domestic content mandate government procurement China supplier exclusion US Europe",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 10
+            },
+            "google_news": {
+              "ok": false,
+              "error": "HTTP 429",
+              "ttl_hours": 10
+            }
+          },
+          "started_at": "2026-12-19T17:01:23.271Z",
+          "finished_at": "2026-12-19T17:01:23.733Z"
+        }
+      ]
+    },
+    "OIL_SERVICE_CAPEX_SECOND_WAVE": {
+      "id": "OIL_SERVICE_CAPEX_SECOND_WAVE",
+      "label": "Oil-service CAPEX second wave",
+      "tier": "C",
+      "summary": "Energy Drilling has secured two offshore drilling campaigns worth $130 million, indicating upcoming CAPEX.",
+      "evidence": [
+        {
+          "candidate_id": "39dc212a49bc43af9fce",
+          "query_id": "OIL_SERVICE_CAPEX_SECOND_WAVE:lead:service_tender",
+          "phase": "LEAD",
+          "signal": "SERVICE_TENDERS",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "Energy Drilling received letters of award and intent for two offshore drilling campaigns with a combined value of USD 130 million.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Letters of award and intent for two offshore drilling campaigns valued at USD 130 million indicate upcoming CAPEX orders.",
+          "source_url": "https://www.energyholdings.cy/files/mfn/53b15a16-2bdf-4804-b7bf-923f1cfa1386/energy-holdings-energy-drilling-awarded-two-drilling-campaigns-with-a-combined-value-of-usd-130-million.pdf",
+          "source_name": "Energy Holdings: Energy Drilling awarded two drilling campaigns with a combined value of USD 130 million — 18 December 2026",
+          "source_domain": "energyholdings.cy",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.00008,
+      "usage": {
+        "prompt_tokens": 2132,
+        "completion_tokens": 515,
+        "total_tokens": 2647,
+        "cost": 0.000080019,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000080019,
+          "upstream_inference_prompt_cost": 0.000036244,
+          "upstream_inference_completions_cost": 0.000043775
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 381,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "OIL_SERVICE_CAPEX_SECOND_WAVE:lead:service_tender",
+          "phase": "LEAD",
+          "signal": "SERVICE_TENDERS",
+          "q": "oilfield services tender drilling completion frac fleet offshore rig contract award",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 22
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 22
+            }
+          },
+          "started_at": "2026-12-19T17:01:27.488Z",
+          "finished_at": "2026-12-19T17:01:27.568Z"
+        },
+        {
+          "query_id": "OIL_SERVICE_CAPEX_SECOND_WAVE:lead:service_hiring",
+          "phase": "LEAD",
+          "signal": "SERVICE_CAPACITY_PREP",
+          "q": "oilfield services hiring frac crew drilling crew capacity expansion pressure pumping",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 22
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 22
+            }
+          },
+          "started_at": "2026-12-19T17:01:27.568Z",
+          "finished_at": "2026-12-19T17:01:27.648Z"
+        },
+        {
+          "query_id": "OIL_SERVICE_CAPEX_SECOND_WAVE:lead:producer_budget",
+          "phase": "LEAD",
+          "signal": "PRODUCER_CAPEX_INTENT",
+          "q": "oil producer increase capex drilling budget high oil price sustained Brent rig program",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 22
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 22
+            }
+          },
+          "started_at": "2026-12-19T17:01:27.648Z",
+          "finished_at": "2026-12-19T17:01:27.728Z"
+        }
+      ]
+    },
+    "EUROPE_STRATEGIC_AUTONOMY": {
+      "id": "EUROPE_STRATEGIC_AUTONOMY",
+      "label": "European strategic autonomy",
+      "tier": "C",
+      "summary": "German Armed Forces awarded Airbus Defence and Space a contract to deliver two geostationary infrared early‑warning satellites, part of a €2.7 billion program approved by the Bundestag budget committee.",
+      "evidence": [
+        {
+          "candidate_id": "9a0292aaf235954f3d9f",
+          "query_id": "EUROPE_STRATEGIC_AUTONOMY:lead:eu_tender",
+          "phase": "LEAD",
+          "signal": "EU_LOCAL_PROCUREMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "German Armed Forces awarded Airbus Defence and Space a contract to deliver two geostationary infrared early‑warning satellites.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Airbus is a European supplier, reducing dependence on non‑European vendors.",
+          "source_url": "https://aerospacequant.com/news/germany-clears-2-7b-euro-buy-of-two-missile-early-warning-satellites/",
+          "source_name": "Germany Clears €2.7B for Two Airbus-Built Missile Early-Warning Satellites | AerospaceQuant",
+          "source_domain": "aerospacequant.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        },
+        {
+          "candidate_id": "9a0292aaf235954f3d9f",
+          "query_id": "EUROPE_STRATEGIC_AUTONOMY:lead:eu_tender",
+          "phase": "LEAD",
+          "signal": "EU_LOCAL_PROCUREMENT",
+          "family": "PHYSICAL",
+          "fact_type": "FACT",
+          "claim": "The €2.7 billion program for the satellites was approved by the Bundestag budget committee on 16 December 2026.",
+          "direction": "UP",
+          "relevance": 1,
+          "contradiction": false,
+          "why_upstream": "Funding approval for a European‑made missile detection system.",
+          "source_url": "https://aerospacequant.com/news/germany-clears-2-7b-euro-buy-of-two-missile-early-warning-satellites/",
+          "source_name": "Germany Clears €2.7B for Two Airbus-Built Missile Early-Warning Satellites | AerospaceQuant",
+          "source_domain": "aerospacequant.com",
+          "source_grade": 0.62,
+          "official": false,
+          "engine": "openrouter_web_fallback",
+          "published_at": null,
+          "retrieved_at": "2026-12-19T17:01:29.746Z",
+          "valid": true
+        }
+      ],
+      "expected_next": [
+        "CONFIRM"
+      ],
+      "invalidation": [],
+      "model": "openai/gpt-oss-20b",
+      "requested_model": "openai/gpt-oss-20b",
+      "format_mode": "json_schema",
+      "repaired": false,
+      "cost_usd": 0.000085,
+      "usage": {
+        "prompt_tokens": 1832,
+        "completion_tokens": 582,
+        "total_tokens": 2414,
+        "cost": 0.00008478,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 64,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00008478,
+          "upstream_inference_prompt_cost": 0.0000324,
+          "upstream_inference_completions_cost": 0.00005238
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 330,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "candidate_count": 6,
+      "official_candidate_count": 0,
+      "query_trace": [
+        {
+          "query_id": "EUROPE_STRATEGIC_AUTONOMY:lead:eu_tender",
+          "phase": "LEAD",
+          "signal": "EU_LOCAL_PROCUREMENT",
+          "q": "European preference procurement satellite missile air defense drone sovereign cloud contract EU supplier",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 22
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 22
+            }
+          },
+          "started_at": "2026-12-19T17:01:27.327Z",
+          "finished_at": "2026-12-19T17:01:27.408Z"
+        },
+        {
+          "query_id": "EUROPE_STRATEGIC_AUTONOMY:lead:eu_funding",
+          "phase": "LEAD",
+          "signal": "EU_STRATEGIC_FUNDING",
+          "q": "European Defence Fund strategic autonomy funding satellite communications IRIS2 missile drone",
+          "engines": {
+            "gdelt": {
+              "ok": false,
+              "skipped": "CIRCUIT_OPEN",
+              "ttl_hours": 22
+            },
+            "google_news": {
+              "ok": true,
+              "count": 0,
+              "cached": true,
+              "ttl_hours": 22
+            }
+          },
+          "started_at": "2026-12-19T17:01:27.408Z",
+          "finished_at": "2026-12-19T17:01:27.488Z"
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "deferred": [],
+  "api_calls": 26
+}
