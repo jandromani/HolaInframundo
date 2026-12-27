@@ -1,13 +1,13 @@
 {
   "schema_version": "6.0.0",
-  "run_id": "run_2026-12-27T05-40-01Z",
-  "as_of": "2026-12-27T05:47:23.927Z",
-  "generated_at": "2026-12-27T05:47:37.967Z",
+  "run_id": "run_2026-12-27T13-10-26Z",
+  "as_of": "2026-12-27T13:25:02.469Z",
+  "generated_at": "2026-12-27T13:25:11.811Z",
   "homepage": {
     "primary": "FINANCIAL_CONDITIONS",
     "secondary": [
       "INDUSTRIAL_SOVEREIGNTY",
-      "HORMUZ_ENERGY"
+      "AI_POWER"
     ]
   },
   "shocks": [
@@ -16,32 +16,32 @@
       "title": "Coste global del capital",
       "subtitle": "Japón, divisas, deuda y financiación empresarial",
       "group": "MACRO",
-      "priority_score": 42,
+      "priority_score": 37,
       "observed_mechanisms": 2,
       "mechanism_ids": [
         "JAPAN_CARRY_UNWIND",
         "GLOBAL_REFINANCING_STRESS"
       ],
       "lead_mechanism": "GLOBAL_REFINANCING_STRESS",
-      "causal_max": 57,
+      "causal_max": 53,
       "evidence_quality": "INCOMPLETE_OR_STALE",
-      "evidence_as_of": "2026-12-27T05:47:23.927Z",
+      "evidence_as_of": "2026-12-27T13:25:02.469Z",
       "market_phase": "IN_SYNC",
       "market_priced_in_proxy": 26,
       "drivers": [
         {
           "mechanism_id": "GLOBAL_REFINANCING_STRESS",
-          "score": 57,
+          "score": 53,
           "state": "ARMING",
           "recent_domains": 0,
           "freshness": "STALE"
         },
         {
           "mechanism_id": "JAPAN_CARRY_UNWIND",
-          "score": 37,
+          "score": 40,
           "state": "WATCH",
           "recent_domains": 0,
-          "freshness": "AGING"
+          "freshness": "STALE"
         }
       ],
       "transmission_hypotheses": [
@@ -123,8 +123,8 @@
       "title": "Soberanía energética y materiales",
       "subtitle": "Combustible nuclear, tierras raras, aluminio y microredes militares",
       "group": "INDUSTRIAL",
-      "priority_score": 42,
-      "observed_mechanisms": 4,
+      "priority_score": 34,
+      "observed_mechanisms": 3,
       "mechanism_ids": [
         "NUCLEAR_FUEL_SOVEREIGNTY",
         "MILITARY_ENERGY_AUTONOMY",
@@ -134,7 +134,7 @@
       "lead_mechanism": "MILITARY_ENERGY_AUTONOMY",
       "causal_max": 41,
       "evidence_quality": "INCOMPLETE_OR_STALE",
-      "evidence_as_of": "2026-12-27T05:47:23.927Z",
+      "evidence_as_of": "2026-12-27T13:25:02.469Z",
       "market_phase": "EARLY_WAVE",
       "market_priced_in_proxy": 55,
       "drivers": [
@@ -147,7 +147,7 @@
         },
         {
           "mechanism_id": "STRATEGIC_ALUMINIUM",
-          "score": 31,
+          "score": 32,
           "state": "WATCH",
           "recent_domains": 0,
           "freshness": "STALE"
@@ -161,8 +161,8 @@
         },
         {
           "mechanism_id": "RARE_EARTH_MAGNET_SHORTAGE",
-          "score": 27,
-          "state": "WATCH",
+          "score": 23,
+          "state": "DORMANT",
           "recent_domains": 1,
           "freshness": "AGING"
         }
@@ -279,12 +279,145 @@
       "warning": "Priority is an internal research index, not an event probability or expected return."
     },
     {
+      "id": "AI_POWER",
+      "title": "La electricidad detrás de la IA",
+      "subtitle": "Interconexión, generación, demanda real y financiación",
+      "group": "AI_INFRASTRUCTURE",
+      "priority_score": 29,
+      "observed_mechanisms": 2,
+      "mechanism_ids": [
+        "AI_TIME_TO_POWER",
+        "AI_GHOST_DEMAND",
+        "BEHIND_METER_AI_POWER"
+      ],
+      "lead_mechanism": "AI_GHOST_DEMAND",
+      "causal_max": 36,
+      "evidence_quality": "INCOMPLETE_OR_STALE",
+      "evidence_as_of": "2026-12-27T13:25:02.469Z",
+      "market_phase": "EARLY_WAVE",
+      "market_priced_in_proxy": 7,
+      "drivers": [
+        {
+          "mechanism_id": "AI_GHOST_DEMAND",
+          "score": 36,
+          "state": "WATCH",
+          "recent_domains": 1,
+          "freshness": "AGING"
+        },
+        {
+          "mechanism_id": "BEHIND_METER_AI_POWER",
+          "score": 30,
+          "state": "WATCH",
+          "recent_domains": 0,
+          "freshness": "STALE"
+        },
+        {
+          "mechanism_id": "AI_TIME_TO_POWER",
+          "score": 17,
+          "state": "DORMANT",
+          "recent_domains": 1,
+          "freshness": "AGING"
+        }
+      ],
+      "transmission_hypotheses": [
+        {
+          "from": "AI_TIME_TO_POWER",
+          "to": "BEHIND_METER_AI_POWER",
+          "expected_lag_runs": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "sign": 1,
+          "kind": "HYPOTHESIS_NOT_CERTAINTY"
+        },
+        {
+          "from": "AI_GHOST_DEMAND",
+          "to": "AI_TIME_TO_POWER",
+          "expected_lag_runs": [
+            0,
+            1,
+            2
+          ],
+          "sign": -1,
+          "kind": "HYPOTHESIS_NOT_CERTAINTY"
+        },
+        {
+          "from": "AI_TIME_TO_POWER",
+          "to": "GLOBAL_REFINANCING_STRESS",
+          "expected_lag_runs": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": 0,
+          "kind": "HYPOTHESIS_NOT_CERTAINTY"
+        }
+      ],
+      "companies": [
+        {
+          "ticker": "GEV",
+          "mechanism_id": "AI_TIME_TO_POWER",
+          "transmission_score": 87,
+          "fit": 96
+        },
+        {
+          "ticker": "POWL",
+          "mechanism_id": "AI_TIME_TO_POWER",
+          "transmission_score": 89,
+          "fit": 100
+        },
+        {
+          "ticker": "NVT",
+          "mechanism_id": "AI_TIME_TO_POWER",
+          "transmission_score": 78,
+          "fit": 88
+        },
+        {
+          "ticker": "PWR",
+          "mechanism_id": "AI_TIME_TO_POWER",
+          "transmission_score": 78,
+          "fit": 92
+        },
+        {
+          "ticker": "BE",
+          "mechanism_id": "BEHIND_METER_AI_POWER",
+          "transmission_score": 78,
+          "fit": 90
+        },
+        {
+          "ticker": "CMI",
+          "mechanism_id": "BEHIND_METER_AI_POWER",
+          "transmission_score": 79,
+          "fit": 92
+        },
+        {
+          "ticker": "CAT",
+          "mechanism_id": "BEHIND_METER_AI_POWER",
+          "transmission_score": 77,
+          "fit": 86
+        }
+      ],
+      "falsifiers": [
+        "Proyectos cancelados o sin financiación firme",
+        "Colas de interconexión se reducen con capacidad realmente disponible"
+      ],
+      "next_checks": [
+        "MW energizados frente a MW anunciados",
+        "Contratos de compra de energía",
+        "Plazos de transformadores y switchgear"
+      ],
+      "warning": "Priority is an internal research index, not an event probability or expected return."
+    },
+    {
       "id": "HORMUZ_ENERGY",
       "title": "Hormuz y seguridad energética",
       "subtitle": "Rutas, crudo, diésel, LNG y sustitución de suministro",
       "group": "ENERGY_SECURITY",
-      "priority_score": 32,
-      "observed_mechanisms": 4,
+      "priority_score": 29,
+      "observed_mechanisms": 3,
       "mechanism_ids": [
         "CRUDE_TANKER_DISLOCATION",
         "PRODUCT_TANKER_TONMILES",
@@ -295,39 +428,39 @@
         "OIL_SERVICE_CAPEX_SECOND_WAVE"
       ],
       "lead_mechanism": "DIESEL_REFINING_CRISIS",
-      "causal_max": 39,
+      "causal_max": 40,
       "evidence_quality": "INCOMPLETE_OR_STALE",
-      "evidence_as_of": "2026-12-27T05:47:23.927Z",
+      "evidence_as_of": "2026-12-27T13:25:02.469Z",
       "market_phase": "EARLY_WAVE",
       "market_priced_in_proxy": 8,
       "drivers": [
         {
           "mechanism_id": "DIESEL_REFINING_CRISIS",
-          "score": 39,
+          "score": 40,
+          "state": "WATCH",
+          "recent_domains": 0,
+          "freshness": "AGING"
+        },
+        {
+          "mechanism_id": "LNG_REROUTING",
+          "score": 31,
           "state": "WATCH",
           "recent_domains": 0,
           "freshness": "AGING"
         },
         {
           "mechanism_id": "CRUDE_TANKER_DISLOCATION",
-          "score": 34,
+          "score": 29,
           "state": "WATCH",
           "recent_domains": 1,
           "freshness": "FRESH"
         },
         {
-          "mechanism_id": "OIL_SERVICE_CAPEX_SECOND_WAVE",
-          "score": 29,
-          "state": "WATCH",
+          "mechanism_id": "CEYHAN_BYPASS",
+          "score": 20,
+          "state": "DORMANT",
           "recent_domains": 0,
           "freshness": "STALE"
-        },
-        {
-          "mechanism_id": "ATLANTIC_BARREL_PREMIUM",
-          "score": 27,
-          "state": "WATCH",
-          "recent_domains": 0,
-          "freshness": "UNKNOWN"
         }
       ],
       "transmission_hypotheses": [
@@ -427,6 +560,30 @@
           "fit": 85
         },
         {
+          "ticker": "EE",
+          "mechanism_id": "LNG_REROUTING",
+          "transmission_score": 82,
+          "fit": 91
+        },
+        {
+          "ticker": "NEXT",
+          "mechanism_id": "LNG_REROUTING",
+          "transmission_score": 77,
+          "fit": 76
+        },
+        {
+          "ticker": "GLNG",
+          "mechanism_id": "LNG_REROUTING",
+          "transmission_score": 76,
+          "fit": 90
+        },
+        {
+          "ticker": "LNG",
+          "mechanism_id": "LNG_REROUTING",
+          "transmission_score": 82,
+          "fit": 98
+        },
+        {
           "ticker": "FRO",
           "mechanism_id": "CRUDE_TANKER_DISLOCATION",
           "transmission_score": 87,
@@ -449,30 +606,6 @@
           "mechanism_id": "CRUDE_TANKER_DISLOCATION",
           "transmission_score": 75,
           "fit": 76
-        },
-        {
-          "ticker": "KLXE",
-          "mechanism_id": "OIL_SERVICE_CAPEX_SECOND_WAVE",
-          "transmission_score": 73,
-          "fit": 88
-        },
-        {
-          "ticker": "LBRT",
-          "mechanism_id": "OIL_SERVICE_CAPEX_SECOND_WAVE",
-          "transmission_score": 72,
-          "fit": 76
-        },
-        {
-          "ticker": "ACDC",
-          "mechanism_id": "OIL_SERVICE_CAPEX_SECOND_WAVE",
-          "transmission_score": 78,
-          "fit": 94
-        },
-        {
-          "ticker": "BORR",
-          "mechanism_id": "OIL_SERVICE_CAPEX_SECOND_WAVE",
-          "transmission_score": 78,
-          "fit": 84
         }
       ],
       "falsifiers": [
@@ -489,145 +622,12 @@
       "warning": "Priority is an internal research index, not an event probability or expected return."
     },
     {
-      "id": "AI_POWER",
-      "title": "La electricidad detrás de la IA",
-      "subtitle": "Interconexión, generación, demanda real y financiación",
-      "group": "AI_INFRASTRUCTURE",
-      "priority_score": 28,
-      "observed_mechanisms": 2,
-      "mechanism_ids": [
-        "AI_TIME_TO_POWER",
-        "AI_GHOST_DEMAND",
-        "BEHIND_METER_AI_POWER"
-      ],
-      "lead_mechanism": "AI_GHOST_DEMAND",
-      "causal_max": 31,
-      "evidence_quality": "INCOMPLETE_OR_STALE",
-      "evidence_as_of": "2026-12-27T05:47:23.927Z",
-      "market_phase": "EARLY_WAVE",
-      "market_priced_in_proxy": 7,
-      "drivers": [
-        {
-          "mechanism_id": "AI_GHOST_DEMAND",
-          "score": 31,
-          "state": "WATCH",
-          "recent_domains": 1,
-          "freshness": "FRESH"
-        },
-        {
-          "mechanism_id": "BEHIND_METER_AI_POWER",
-          "score": 27,
-          "state": "WATCH",
-          "recent_domains": 0,
-          "freshness": "STALE"
-        },
-        {
-          "mechanism_id": "AI_TIME_TO_POWER",
-          "score": 18,
-          "state": "DORMANT",
-          "recent_domains": 1,
-          "freshness": "AGING"
-        }
-      ],
-      "transmission_hypotheses": [
-        {
-          "from": "AI_TIME_TO_POWER",
-          "to": "BEHIND_METER_AI_POWER",
-          "expected_lag_runs": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "sign": 1,
-          "kind": "HYPOTHESIS_NOT_CERTAINTY"
-        },
-        {
-          "from": "AI_GHOST_DEMAND",
-          "to": "AI_TIME_TO_POWER",
-          "expected_lag_runs": [
-            0,
-            1,
-            2
-          ],
-          "sign": -1,
-          "kind": "HYPOTHESIS_NOT_CERTAINTY"
-        },
-        {
-          "from": "AI_TIME_TO_POWER",
-          "to": "GLOBAL_REFINANCING_STRESS",
-          "expected_lag_runs": [
-            2,
-            3,
-            4,
-            5
-          ],
-          "sign": 0,
-          "kind": "HYPOTHESIS_NOT_CERTAINTY"
-        }
-      ],
-      "companies": [
-        {
-          "ticker": "GEV",
-          "mechanism_id": "AI_TIME_TO_POWER",
-          "transmission_score": 87,
-          "fit": 96
-        },
-        {
-          "ticker": "POWL",
-          "mechanism_id": "AI_TIME_TO_POWER",
-          "transmission_score": 89,
-          "fit": 100
-        },
-        {
-          "ticker": "NVT",
-          "mechanism_id": "AI_TIME_TO_POWER",
-          "transmission_score": 78,
-          "fit": 88
-        },
-        {
-          "ticker": "PWR",
-          "mechanism_id": "AI_TIME_TO_POWER",
-          "transmission_score": 78,
-          "fit": 92
-        },
-        {
-          "ticker": "BE",
-          "mechanism_id": "BEHIND_METER_AI_POWER",
-          "transmission_score": 78,
-          "fit": 90
-        },
-        {
-          "ticker": "CMI",
-          "mechanism_id": "BEHIND_METER_AI_POWER",
-          "transmission_score": 79,
-          "fit": 92
-        },
-        {
-          "ticker": "CAT",
-          "mechanism_id": "BEHIND_METER_AI_POWER",
-          "transmission_score": 77,
-          "fit": 86
-        }
-      ],
-      "falsifiers": [
-        "Proyectos cancelados o sin financiación firme",
-        "Colas de interconexión se reducen con capacidad realmente disponible"
-      ],
-      "next_checks": [
-        "MW energizados frente a MW anunciados",
-        "Contratos de compra de energía",
-        "Plazos de transformadores y switchgear"
-      ],
-      "warning": "Priority is an internal research index, not an event probability or expected return."
-    },
-    {
       "id": "DEFENSE_SUPPLY",
       "title": "Reposición militar y cuellos industriales",
       "subtitle": "Motores, propelentes, drones, minas y compras públicas",
       "group": "DEFENSE",
-      "priority_score": 20,
-      "observed_mechanisms": 3,
+      "priority_score": 26,
+      "observed_mechanisms": 5,
       "mechanism_ids": [
         "ARSENAL_DEPLETION",
         "ROCKET_MOTOR_SHORTAGE",
@@ -637,26 +637,26 @@
         "UNDERWATER_SECURITY",
         "EUROPE_STRATEGIC_AUTONOMY"
       ],
-      "lead_mechanism": "ENERGETICS_SHORTAGE",
+      "lead_mechanism": "EUROPE_STRATEGIC_AUTONOMY",
       "causal_max": 30,
       "evidence_quality": "INCOMPLETE_OR_STALE",
-      "evidence_as_of": "2026-12-27T05:47:23.927Z",
+      "evidence_as_of": "2026-12-27T13:25:02.469Z",
       "market_phase": "IN_SYNC",
-      "market_priced_in_proxy": 51,
+      "market_priced_in_proxy": 67,
       "drivers": [
         {
-          "mechanism_id": "ENERGETICS_SHORTAGE",
+          "mechanism_id": "EUROPE_STRATEGIC_AUTONOMY",
           "score": 30,
           "state": "WATCH",
           "recent_domains": 0,
           "freshness": "UNKNOWN"
         },
         {
-          "mechanism_id": "COUNTER_UAS_COST_CURVE",
-          "score": 28,
+          "mechanism_id": "ROCKET_MOTOR_SHORTAGE",
+          "score": 29,
           "state": "WATCH",
-          "recent_domains": 1,
-          "freshness": "FRESH"
+          "recent_domains": 0,
+          "freshness": "STALE"
         },
         {
           "mechanism_id": "ARSENAL_DEPLETION",
@@ -666,11 +666,11 @@
           "freshness": "STALE"
         },
         {
-          "mechanism_id": "ROCKET_MOTOR_SHORTAGE",
-          "score": 24,
-          "state": "DORMANT",
+          "mechanism_id": "ENERGETICS_SHORTAGE",
+          "score": 27,
+          "state": "WATCH",
           "recent_domains": 0,
-          "freshness": "STALE"
+          "freshness": "UNKNOWN"
         }
       ],
       "transmission_hypotheses": [
@@ -761,28 +761,10 @@
       ],
       "companies": [
         {
-          "ticker": "BA.L",
-          "mechanism_id": "ENERGETICS_SHORTAGE",
-          "transmission_score": 78,
-          "fit": 87
-        },
-        {
-          "ticker": "RHM.DE",
-          "mechanism_id": "ENERGETICS_SHORTAGE",
-          "transmission_score": 84,
-          "fit": 96
-        },
-        {
-          "ticker": "GD",
-          "mechanism_id": "ARSENAL_DEPLETION",
-          "transmission_score": 77,
-          "fit": 94
-        },
-        {
-          "ticker": "CHG.L",
-          "mechanism_id": "ENERGETICS_SHORTAGE",
-          "transmission_score": 82,
-          "fit": 98
+          "ticker": "LDO.MI",
+          "mechanism_id": "UNDERWATER_SECURITY",
+          "transmission_score": 71,
+          "fit": 88
         },
         {
           "ticker": "KOG.OL",
@@ -791,34 +773,16 @@
           "fit": 82
         },
         {
-          "ticker": "LDO.MI",
+          "ticker": "HO.PA",
           "mechanism_id": "UNDERWATER_SECURITY",
-          "transmission_score": 71,
-          "fit": 88
+          "transmission_score": 77,
+          "fit": 92
         },
         {
           "ticker": "SAAB-B.ST",
-          "mechanism_id": "EUROPE_STRATEGIC_AUTONOMY",
-          "transmission_score": 72,
-          "fit": 86
-        },
-        {
-          "ticker": "RTX",
-          "mechanism_id": "ROCKET_MOTOR_SHORTAGE",
-          "transmission_score": 60,
-          "fit": 70
-        },
-        {
-          "ticker": "LMT",
-          "mechanism_id": "ARSENAL_DEPLETION",
-          "transmission_score": 78,
-          "fit": 97
-        },
-        {
-          "ticker": "HII",
-          "mechanism_id": "ARSENAL_DEPLETION",
-          "transmission_score": 74,
-          "fit": 83
+          "mechanism_id": "COUNTER_UAS_COST_CURVE",
+          "transmission_score": 71,
+          "fit": 84
         },
         {
           "ticker": "KRMN",
@@ -831,6 +795,42 @@
           "mechanism_id": "ROCKET_MOTOR_SHORTAGE",
           "transmission_score": 85,
           "fit": 100
+        },
+        {
+          "ticker": "NOC",
+          "mechanism_id": "ROCKET_MOTOR_SHORTAGE",
+          "transmission_score": 82,
+          "fit": 98
+        },
+        {
+          "ticker": "RTX",
+          "mechanism_id": "COUNTER_UAS_COST_CURVE",
+          "transmission_score": 79,
+          "fit": 92
+        },
+        {
+          "ticker": "LMT",
+          "mechanism_id": "ARSENAL_DEPLETION",
+          "transmission_score": 78,
+          "fit": 97
+        },
+        {
+          "ticker": "GD",
+          "mechanism_id": "ENERGETICS_SHORTAGE",
+          "transmission_score": 80,
+          "fit": 90
+        },
+        {
+          "ticker": "HII",
+          "mechanism_id": "ARSENAL_DEPLETION",
+          "transmission_score": 74,
+          "fit": 83
+        },
+        {
+          "ticker": "BA.L",
+          "mechanism_id": "ENERGETICS_SHORTAGE",
+          "transmission_score": 78,
+          "fit": 87
         }
       ],
       "falsifiers": [
@@ -859,7 +859,7 @@
       "lead_mechanism": "ROBOTICS_ACTUATOR_SCALE",
       "causal_max": 27,
       "evidence_quality": "INCOMPLETE_OR_STALE",
-      "evidence_as_of": "2026-12-27T05:47:23.927Z",
+      "evidence_as_of": "2026-12-27T13:25:02.469Z",
       "market_phase": "SATURATED",
       "market_priced_in_proxy": 51,
       "drivers": [
@@ -871,15 +871,15 @@
           "freshness": "UNKNOWN"
         },
         {
-          "mechanism_id": "OT_CYBER_SHOCK",
+          "mechanism_id": "ROBOTICS_DECOUPLING",
           "score": 27,
           "state": "WATCH",
           "recent_domains": 0,
           "freshness": "STALE"
         },
         {
-          "mechanism_id": "ROBOTICS_DECOUPLING",
-          "score": 17,
+          "mechanism_id": "OT_CYBER_SHOCK",
+          "score": 22,
           "state": "DORMANT",
           "recent_domains": 0,
           "freshness": "STALE"
@@ -948,6 +948,12 @@
           "fit": 78
         },
         {
+          "ticker": "HON",
+          "mechanism_id": "ROBOTICS_DECOUPLING",
+          "transmission_score": 69,
+          "fit": 76
+        },
+        {
           "ticker": "CRWD",
           "mechanism_id": "OT_CYBER_SHOCK",
           "transmission_score": 84,
@@ -970,12 +976,6 @@
           "mechanism_id": "OT_CYBER_SHOCK",
           "transmission_score": 81,
           "fit": 86
-        },
-        {
-          "ticker": "HON",
-          "mechanism_id": "ROBOTICS_DECOUPLING",
-          "transmission_score": 69,
-          "fit": 76
         }
       ],
       "falsifiers": [
@@ -991,8 +991,8 @@
   ],
   "health": {
     "pipeline": {
-      "retrieval_errors": 3,
-      "upstream_errors": 1,
+      "retrieval_errors": 48,
+      "upstream_errors": 0,
       "extraction_errors": 0,
       "verification_errors": 0,
       "market_errors": 1,
@@ -1003,8 +1003,8 @@
     "source_integrity": "COMPLETE",
     "pricing_coverage": {
       "mechanisms": 26,
-      "live_sources": 7,
-      "scored_sources": 3,
+      "live_sources": 6,
+      "scored_sources": 2,
       "configured_sources": 16,
       "blocks": {
         "ais_hormuz": "NOT_CONFIGURED",
@@ -1018,7 +1018,7 @@
           "NOT_CONFIGURED"
         ],
         "cftc": "OK",
-        "ukmto": "OK",
+        "ukmto": "ERROR",
         "entsoe": "NOT_CONFIGURED",
         "comtrade": "OK"
       },
@@ -1027,7 +1027,7 @@
         "kalshi": "OK"
       },
       "quality": {
-        "kalshi_rejected_semantic_hits": 40,
+        "kalshi_rejected_semantic_hits": 37,
         "eia_public_fallback": true,
         "ukmto_public_fallback": true,
         "mof_public_fallback": false
@@ -1053,6 +1053,11 @@
         "source": "SAM_GOV",
         "status": "NOT_CONFIGURED",
         "error": "GSA_API_KEY missing"
+      },
+      {
+        "source": "UKMTO",
+        "status": "ERROR",
+        "error": "HTTP 403"
       },
       {
         "source": "ENTSOE",
